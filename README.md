@@ -9,7 +9,7 @@ A single-page reference for LaTeX writing rules, with a macro pack and ready-to-
 - **Minimal switch** (Templates filter bar, off by default, remembered): swaps the custom Book/Report (XeLaTeX · Vietnamese) for a version with functional packages only. It is dimmed for Article, Beamer, Homework and Exam; Article is always the lean version.
 - **Review**: a pitfalls table and a submission checklist that remembers what you ticked.
 - **How to use**: the first page for new visitors (quick start, how to read the rules, what each template contains, how to use the rules with an AI assistant, VS Code workflow, keyboard shortcuts).
-- **AI prompt**: a segmented control with rule sets, each with its own copy and download: **Common** (9 lines for any template), **Article**, **Book/Report**, **Beamer → Slidev** (rules for writing Beamer that converts cleanly, plus instructions and starter files to convert it to [Slidev](https://sli.dev/)), **Full**, and **Macros** (the Macro Pack definitions to declare in the Custom names block, `latex-macros.md`) (every rule, convention, common mistake and the checklist, `latex-rules.md`).
+- **AI prompt**: a segmented control with rule sets, each with its own copy and download: **Common** (9 lines for any template), **Article**, **Book/Report**, **Beamer → Slidev** (rules for writing Beamer that converts cleanly, plus instructions to convert it to [Slidev](https://sli.dev/) with a minimalist, animated design; buttons download `slidev-starter.zip` and `euler-katex.css`), **Full**, and **Macros** (the Macro Pack definitions to declare in the Custom names block, `latex-macros.md`) (every rule, convention, common mistake and the checklist, `latex-rules.md`).
 
 ## Use
 
@@ -77,4 +77,13 @@ Adding a rule to `RULES` is enough — the rail counts, the group reading view, 
 
 ## Beamer and Slidev
 
-The Beamer templates are written for conversion to [Slidev](https://sli.dev/): rules SLD-01 to SLD-12 limit Beamer to a subset that maps one-to-one to Slidev Markdown (one idea per frame, `\pause` only, KaTeX-safe math, simple macros, PNG/SVG figures). The mapping table, starter components and `setup/katex.ts` live in the `G_BM` text (AI prompt tab). The conversion was verified by building a sample deck with Slidev.
+The Beamer templates are written for conversion to [Slidev](https://sli.dev/).
+
+- **SLD-01 to SLD-12** limit Beamer to a subset that maps one-to-one to Slidev Markdown (one idea per frame, `\pause` only, KaTeX-safe math, simple macros, PNG/SVG figures).
+- **SLD-13 to SLD-16** are optional `%! key: value` comments that LaTeX ignores: `%! topic:` (algebra, analysis, geometry, probability, number-theory, applied), `%! layout:`, `%! reveal: lines`, `%! interactive:`.
+- **SLX-01 to SLX-16** (group *Slidev design*) make the result minimalist, animated and mathematical: Mali text font, near-monochrome with one topic accent, one idea per slide, `statement` layout for main results, step-by-step formulas (`$$ {1|2|all}`), `fade` transitions, light motion, at most 3 interactive slides, libraries bundled with npm (never a CDN at runtime). The AI decides when to add interaction.
+- The **Beamer → Slidev** prompt holds the mapping table, the directives, the topic table and the component API (section 3 *Slidev design*).
+- **Starter kit** (`slidev-starter.zip`, also in this repo): `style.css` (Mali, JetBrains Mono, `--sd-accent`), `euler-katex.css` (Euler math font for KaTeX: letters and digits only, base64, offline; delete its `@import` line to go back to default KaTeX), `setup/katex.ts`, and the components `Theorem`, `Block`, `Plot` (function-plot with sliders) and `Geo` (JSXGraph, draggable points). Run `npm install && npm run dev`.
+- The Euler subset is derived from Neo Euler (Khaled Hosny, SIL OFL 1.1); the licence is in `fonts-LICENSE-OFL.txt` inside the zip.
+
+The starter was verified with Slidev 52: the deck builds, no request leaves the machine, the Euler font is applied, sliders redraw the plot and vertices can be dragged.
