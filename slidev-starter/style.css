@@ -1,0 +1,25 @@
+/* Slidev design: Mali + near-monochrome + one topic accent. */
+@import '@fontsource/mali/400.css';
+@import '@fontsource/mali/500.css';
+@import '@fontsource/mali/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import './euler-katex.css'; /* delete this line for the default KaTeX math font */
+
+:root {
+  --sd-font-title: 'Mali', 'Segoe UI', sans-serif;
+  --sd-font-text: 'Mali', 'Segoe UI', sans-serif;
+  --sd-ink: #1c1c1e;
+  --sd-paper: #fbfaf7;
+  --sd-mute: #6b6b6f;
+  --sd-accent: #1F3A93; /* topic colour: algebra #8C2F39, analysis #1F3A93, geometry #1F6F6B, probability #B7791F, number theory #6B3E7C, applied #3F5B73 */
+  --slidev-theme-primary: var(--sd-accent);
+}
+.slidev-layout { font-family: var(--sd-font-text); color: var(--sd-ink); background: var(--sd-paper); padding: 2.4rem 3.4rem; line-height: 1.55; }
+.slidev-layout h1 { font-family: var(--sd-font-title); font-weight: 700; font-size: 1.9rem; color: var(--sd-ink); margin-bottom: .9rem; }
+.slidev-layout h2 { font-family: var(--sd-font-title); font-weight: 500; font-size: 1.3rem; color: var(--sd-accent); }
+.slidev-layout code, .slidev-layout pre { font-family: 'JetBrains Mono', monospace; }
+.slidev-layout.cover h1, .slidev-layout.center h1 { font-size: 2.6rem; }
+.katex { font-size: 1.12em; }
+.katex-display { margin: .7em 0; }
+.sd-mute { color: var(--sd-mute); }
+.sd-accent { color: var(--sd-accent); }
