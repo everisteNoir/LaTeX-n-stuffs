@@ -2829,11 +2829,21 @@ TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map
   function positionKnob(segEl) {
     var on = segEl.querySelector('.seg-btn[aria-checked="true"]');
     if (!on) return;
-    var sr = segEl.getBoundingClientRect(), br = on.getBoundingClientRect();
-    var border = parseFloat(getComputedStyle(segEl).borderLeftWidth) || 0;
-    segEl.style.setProperty('--x', (br.left - sr.left - border) + 'px');
-    segEl.style.setProperty('--w', br.width + 'px');
+    /* offsetLeft is relative to the padding box of .seg and ignores scrollLeft, exactly like the
+       absolutely-positioned knob, so it stays aligned while the bar is scrolled (mobile). */
+    segEl.style.setProperty('--x', on.offsetLeft + 'px');
+    segEl.style.setProperty('--w', on.getBoundingClientRect().width + 'px');
   }
+  function refreshSegs() {
+    Array.prototype.forEach.call(document.querySelectorAll('.seg'), function (s) {
+      var k = s.querySelector('.seg-knob');
+      if (k) k.style.transition = 'none';
+      positionKnob(s);
+      if (k) requestAnimationFrame(function () { k.style.transition = ''; });
+    });
+  }
+  var segRO = window.ResizeObserver ? new ResizeObserver(function () { refreshSegs(); }) : null;
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshSegs);
   function revealSeg(segEl, btn) {
     var pad = 10;
     var left = btn.offsetLeft - segEl.scrollLeft;
@@ -2845,9 +2855,10 @@ TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map
     Array.prototype.forEach.call((scope || document).querySelectorAll('.seg'), function (s) {
       var knob = s.querySelector('.seg-knob');
       if (knob) knob.style.transition = 'none';
-      positionKnob(s);
       var on = s.querySelector('.seg-btn[aria-checked="true"]');
       if (on) revealSeg(s, on);
+      positionKnob(s);
+      if (segRO) segRO.observe(s);
       if (knob) requestAnimationFrame(function () { knob.style.transition = ''; });
     });
   }
@@ -2858,7 +2869,7 @@ TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map
       state.ai = val;
       var segA = btn.closest('.seg');
       Array.prototype.forEach.call(segA.querySelectorAll('.seg-btn'), function (b) { var on = b === btn; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
-      positionKnob(segA); revealSeg(segA, btn);
+      revealSeg(segA, btn); positionKnob(segA);
       var bd = document.getElementById('ai-body'); if (bd) bd.innerHTML = aiBodyHtml();
       var ct = document.getElementById('ai-count'); if (ct) ct.textContent = count(aiText(val).split('\n').length, 'line', 'lines');
       persist();
@@ -2873,8 +2884,8 @@ TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map
       b.setAttribute('aria-checked', String(on));
       b.tabIndex = on ? 0 : -1;
     });
-    positionKnob(segEl);
     revealSeg(segEl, btn);
+    positionKnob(segEl);
     if (key === 'tt' && FORCE[val]) { state.te = FORCE[val][0]; state.tl = FORCE[val][1]; }
     syncFilters();
     renderTplBody();
