@@ -16,8 +16,14 @@ A single-page reference for LaTeX writing rules, with a macro pack and ready-to-
 
 ## Use
 
-Open `index.html` in a browser (internet needed for the CDN libraries), or publish it with GitHub Pages:
-**Settings → Pages → Source → GitHub Actions** (once). `.github/workflows/pages.yml` then deploys on every push to `main`: it runs `node tools/build-ai.js`, which copies `index.html` and writes `llms.txt` and `ai/*.md` from its data. Those files are not committed.
+Open `index.html` in a browser (internet needed for the CDN libraries). The site is published with **Cloudflare Pages** at <https://latex-n-stuffs.pages.dev/>.
+
+Cloudflare Pages settings (Settings → Build), set once:
+
+- Build command: `node tools/build-ai.js _site`
+- Build output directory: `_site`
+
+The command copies `index.html` and writes `llms.txt` and `ai/*.md` from its data on every deploy. Those files are not committed.
 
 The page itself needs no build step and no `npm install`. Dark is the default theme; the toggle in the top bar switches to light and the choice is remembered.
 

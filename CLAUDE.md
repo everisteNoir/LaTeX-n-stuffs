@@ -1,13 +1,13 @@
 # LaTeX Style Guide & Templates
 
-Single-page site (GitHub Pages): `index.html` + `README.md`. The page needs no build; the deploy workflow only adds the AI text files. English UI. Everything (rules, templates, AI prompts, Slidev starter data) lives inside `index.html`.
+Single-page site (Cloudflare Pages, https://latex-n-stuffs.pages.dev/): `index.html` + `README.md`. The page needs no build; the deploy build only adds the AI text files. English UI. Everything (rules, templates, AI prompts, Slidev starter data) lives inside `index.html`.
 
 ## Files
 - `index.html`: the whole site. `README.md`: user docs (keep in sync).
 - `slidev-starter/`: editable source of the Slidev starter kit. `slidev-starter.zip` and `euler-katex.css` are built in the browser; never commit zip files.
 - IMPORTANT: the starter files are also embedded in `index.html` as `const SLIDEV_STARTER={...}` (used by the "Download slidev-starter.zip / euler-katex.css" buttons). After changing anything in `slidev-starter/`, regenerate that object, or the site and the folder drift apart.
 
-- `tools/build-ai.js` + `.github/workflows/pages.yml`: generate `llms.txt` and `ai/*.md` at deploy time from the data script of `index.html` (the `<script>` containing `const TPL=[]`, which must stay DOM-free). Do not commit the output.
+- `tools/build-ai.js` (Cloudflare build command `node tools/build-ai.js _site`, output `_site`): generates `llms.txt` and `ai/*.md` at deploy time from the data script of `index.html` (the `<script>` containing `const TPL=[]`, which must stay DOM-free). Do not commit the output.
 - After changing a template, compile it (pdflatex/xelatex) and check the log for `Missing character`.
 
 ## Structure of index.html (JS arrays/functions)

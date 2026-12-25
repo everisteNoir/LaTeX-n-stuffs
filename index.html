@@ -2981,7 +2981,7 @@ TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map
   }
   function aiRules(k) { return k === 'article' ? guideArticle() : k === 'book' ? guideBook() : k === 'beamer' ? guideBeamer() : k === 'full' ? guide() : k === 'macros' ? guideMacros() : guideCommon(); }
   function aiLink(k) {
-    var base = /^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://everistenoir.github.io/LaTeX-n-stuffs/';
+    var base = /^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://latex-n-stuffs.pages.dev/';
     return 'Read ' + base + 'ai/' + k + '.md and follow it exactly when writing my LaTeX. Copy the template in it verbatim.';
   }
   function aiBodyHtml() {

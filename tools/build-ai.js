@@ -5,7 +5,7 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const out = path.resolve(process.argv[2] || path.join(root, '_site'));
-const base = process.env.SITE_URL || 'https://everistenoir.github.io/LaTeX-n-stuffs/';
+const base = process.env.SITE_URL || 'https://latex-n-stuffs.pages.dev/';
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 const code = (html.match(/<script>[\s\S]*?<\/script>/g) || [])
