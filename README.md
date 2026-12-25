@@ -9,14 +9,23 @@ A single-page reference for LaTeX writing rules, with a macro pack and ready-to-
 - **Minimal switch** (Templates filter bar, off by default, remembered): swaps the custom Book/Report (XeLaTeX · Vietnamese) for a version with functional packages only. It is dimmed for Article, Beamer, Homework and Exam; Article is always the lean version.
 - **Review**: a pitfalls table and a submission checklist that remembers what you ticked.
 - **How to use**: the first page for new visitors (quick start, how to read the rules, what each template contains, how to use the rules with an AI assistant, VS Code workflow, keyboard shortcuts).
-- **AI prompt**: a segmented control with rule sets, each with its own copy and download: **Common** (9 lines for any template), **Article**, **Book/Report**, **Beamer → Slidev** (rules for writing Beamer that converts cleanly, plus instructions to convert it to [Slidev](https://sli.dev/) with a minimalist, animated design; buttons download `slidev-starter.zip` and `euler-katex.css`), **Full**, and **Macros** (the Macro Pack definitions to declare in the Custom names block, `latex-macros.md`) (every rule, convention, common mistake and the checklist, `latex-rules.md`).
+- **AI prompt**: a segmented control with rule sets, each with its own copy and download: **Common** (9 lines for any template), **Article**, **Book/Report**, **Beamer → Slidev** (rules for writing Beamer that converts cleanly, plus instructions to convert it to [Slidev](https://sli.dev/) with a minimalist, animated design; buttons download `slidev-starter.zip` and `euler-katex.css`, both generated in the browser), **Full**, and **Macros** (the Macro Pack definitions to declare in the Custom names block, `latex-macros.md`) (every rule, convention, common mistake and the checklist, `latex-rules.md`).
+
+- **Template inside the prompt**: Article and Book/Report append the full template files (engine and language selectable), so the AI copies them instead of guessing.
+- **Copy link for AI**: copies one line pointing an assistant with web access at `ai/<set>.md`. `llms.txt` lists all the files.
 
 ## Use
 
-Open `index.html` in a browser (internet needed for the CDN libraries), or publish it with GitHub Pages:
-**Settings → Pages → Deploy from a branch → `main` → `/ (root)`**.
+Open `index.html` in a browser (internet needed for the CDN libraries). The site is published with **Cloudflare Pages** at <https://latex-n-stuffs.pages.dev/>.
 
-No build step, no `npm install`. Dark is the default theme; the toggle in the top bar switches to light and the choice is remembered.
+Cloudflare Pages settings (Settings → Build), set once:
+
+- Build command: `node tools/build-ai.js _site`
+- Build output directory: `_site`
+
+The command copies `index.html` and writes `llms.txt` and `ai/*.md` from its data on every deploy. Those files are not committed.
+
+The page itself needs no build step and no `npm install`. Dark is the default theme; the toggle in the top bar switches to light and the choice is remembered.
 
 ## Navigation
 
