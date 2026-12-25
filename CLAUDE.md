@@ -1,11 +1,14 @@
 # LaTeX Style Guide & Templates
 
-Single-page site (GitHub Pages, no build step): `index.html` + `README.md`. English UI. Everything (rules, templates, AI prompts, Slidev starter data) lives inside `index.html`.
+Single-page site (GitHub Pages): `index.html` + `README.md`. The page needs no build; the deploy workflow only adds the AI text files. English UI. Everything (rules, templates, AI prompts, Slidev starter data) lives inside `index.html`.
 
 ## Files
 - `index.html`: the whole site. `README.md`: user docs (keep in sync).
-- `slidev-starter/`: editable source of the Slidev starter kit. `slidev-starter.zip` and `euler-katex.css` are built from it.
-- IMPORTANT: the starter files are also embedded in `index.html` as `const SLIDEV_STARTER={...}` (used by the "Download slidev-starter.zip / euler-katex.css" buttons). After changing anything in `slidev-starter/`, regenerate that object and the zip, or the site and the folder drift apart.
+- `slidev-starter/`: editable source of the Slidev starter kit. `slidev-starter.zip` and `euler-katex.css` are built in the browser; never commit zip files.
+- IMPORTANT: the starter files are also embedded in `index.html` as `const SLIDEV_STARTER={...}` (used by the "Download slidev-starter.zip / euler-katex.css" buttons). After changing anything in `slidev-starter/`, regenerate that object, or the site and the folder drift apart.
+
+- `tools/build-ai.js` + `.github/workflows/pages.yml`: generate `llms.txt` and `ai/*.md` at deploy time from the data script of `index.html` (the `<script>` containing `const TPL=[]`, which must stay DOM-free). Do not commit the output.
+- After changing a template, compile it (pdflatex/xelatex) and check the log for `Missing character`.
 
 ## Structure of index.html (JS arrays/functions)
 - `RULES`: `[id, level R|Y|G, mode art|book|bm|all, title, explanation, dont, do, katexPreview]`; groups in `GR` (prefix = group key, e.g. SLD, SLX), `MD` mode labels, `LV` levels (only R/Y/G exist).
