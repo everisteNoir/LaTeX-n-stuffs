@@ -1,5 +1,5 @@
 // Generates the plain-text files for AI assistants from the data script in index.html:
-// llms.txt, ai/*.md and skills/latex-style/.
+// llms.txt, ai/*.md and skills/latex/.
 //   node tools/build-ai.js          write them into the repository (commit the result)
 //   node tools/build-ai.js --check  fail if the committed files are out of date
 //   node tools/build-ai.js _site    write index.html + the files into another folder
@@ -24,7 +24,7 @@ for (const f of skillFiles()) files['skills/' + f.name] = f.data;
 files['llms.txt'] = '# LaTeX Style Guide\n\n> Rules and ready-to-compile templates. AI assistants: open the ONE file that matches the document type, engine and language, follow it, and return complete files.\n\n## Files\n' +
   pages.map(([name, [title]]) => `- [${title}](${base}ai/${name}.md)`).join('\n') + '\n';
 
-const generated = ['ai', 'skills/latex-style'];
+const generated = ['ai', 'skills/latex'];
 const walk = d => !fs.existsSync(d) ? [] : fs.readdirSync(d, { withFileTypes: true })
   .flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 

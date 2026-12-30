@@ -11,14 +11,14 @@ A single-page reference for LaTeX writing rules, with a macro pack and ready-to-
 - **How to use**: the first page for new visitors (quick start, how to read the rules, what each template contains, how to use the rules with an AI assistant, VS Code workflow, keyboard shortcuts).
 - **AI prompt**: a segmented control with rule sets, each with its own copy and download: **Common** (9 lines for any template), **Article**, **Book/Report**, **Beamer → Slidev** (rules for writing Beamer that converts cleanly, plus instructions to convert it to [Slidev](https://sli.dev/) with a minimalist, animated design; buttons download `slidev-starter.zip` and `euler-katex.css`, both generated in the browser), **Full**, and **Macros** (the Macro Pack definitions to declare in the Custom names block, `latex-macros.md`) (every rule, convention, common mistake and the checklist, `latex-rules.md`).
 
-- **latex-style skill**: `Download skill (.zip)` on the AI prompt page builds one package for Claude, Gemini and ChatGPT (also Claude Code and Gemini CLI: unzip into `.claude/skills/` or `.agents/skills/`). The assistant writes only the content; `scripts/new.py` copies the template, so the preamble costs no tokens and cannot drift.
+- **latex skill**: `Download skill (.zip)` on the AI prompt page builds one package for Claude, Gemini and ChatGPT (also Claude Code and Gemini CLI: unzip into `.claude/skills/` or `.agents/skills/`). The assistant writes only the content; `scripts/new.py` copies the template, so the preamble costs no tokens and cannot drift. Commands: `/latex article vi <topic>`, `/latex book xe en <topic>`, `/latex fix`, `/latex review`, `/latex slidev`; `/latex` alone lists them (ChatGPT uses `@latex`).
 - **Copy link for AI**: one line pointing an assistant with web access at `ai/<type>-<engine>-<language>.md`, which holds the rules and one template without its comments. `llms.txt` lists all the files.
 
 ## Use
 
 Open `index.html` in a browser (internet needed for the CDN libraries). The site is published with **Cloudflare Pages** at <https://latex-n-stuffs.pages.dev/>.
 
-`llms.txt`, `ai/*.md` and `skills/latex-style/` are generated from `index.html` and committed, so no build command is needed on Cloudflare. After editing `index.html` run `node tools/build-ai.js` and commit the result (`--check` tells whether they are up to date).
+`llms.txt`, `ai/*.md` and `skills/latex/` are generated from `index.html` and committed, so no build command is needed on Cloudflare. After editing `index.html` run `node tools/build-ai.js` and commit the result (`--check` tells whether they are up to date).
 
 The page itself needs no build step and no `npm install`. Dark is the default theme; the toggle in the top bar switches to light and the choice is remembered.
 

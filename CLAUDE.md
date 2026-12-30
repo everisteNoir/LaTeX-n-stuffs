@@ -7,7 +7,7 @@ Single-page site (Cloudflare Pages, https://latex-n-stuffs.pages.dev/): `index.h
 - `slidev-starter/`: editable source of the Slidev starter kit. `slidev-starter.zip` and `euler-katex.css` are built in the browser; never commit zip files.
 - IMPORTANT: the starter files are also embedded in `index.html` as `const SLIDEV_STARTER={...}` (used by the "Download slidev-starter.zip / euler-katex.css" buttons). After changing anything in `slidev-starter/`, regenerate that object, or the site and the folder drift apart.
 
-- `llms.txt`, `ai/*.md`, `skills/latex-style/`: GENERATED from the data script of `index.html` (the `<script>` containing `const TPL=[]`, which must stay DOM-free) by `aiPages()` / `skillFiles()`. Never edit them by hand. After any change to rules or templates run `node tools/build-ai.js` and commit the result; `--check` verifies.
+- `llms.txt`, `ai/*.md`, `skills/latex/`: GENERATED from the data script of `index.html` (the `<script>` containing `const TPL=[]`, which must stay DOM-free) by `aiPages()` / `skillFiles()`. Never edit them by hand. After any change to rules or templates run `node tools/build-ai.js` and commit the result; `--check` verifies.
 - The AI prompt texts (`aiText()`) hold rules only, never templates. Finished files come from the skill or from Copy link for AI.
 - After changing a template, compile it (pdflatex/xelatex) and check the log for `Missing character`.
 

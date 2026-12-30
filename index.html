@@ -436,6 +436,7 @@ select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .how b{color:var(--fg);font-weight:600}
 .how code{font:12.5px 'JetBrains Mono',monospace;color:var(--fg);background:var(--tint);padding:1px 5px;border-radius:5px}
 .how kbd{font:500 11px/1 'JetBrains Mono',monospace;color:var(--mut);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 5px;background:var(--bg-2)}
+.how .tw code{white-space:normal;overflow-wrap:anywhere}
 .how .tw{margin:6px 0 12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg-2)}
 .how table{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
 .how th,.how td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word;color:var(--mut)}
@@ -1853,9 +1854,9 @@ TPL.push(CUSTOM_EXAM);
 TPL.push(CUSTOM_WS);
 TPL.forEach(x=>{if(x.t=='bm')x.noteHtml='Written to convert to <a href="https://sli.dev/" target="_blank" rel="noopener">Slidev</a>: use only the constructs of rules SLD-01 to SLD-16 (including the optional <code>%! topic:</code> comment) and the <b>Beamer → Slidev</b> AI prompt. No bibliography file is needed.';});
 TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map(f=>f.c).join('\n')});
-/* ===== FILES FOR AI ASSISTANTS: ai/*.md and the latex-style skill (also used by tools/build-ai.js) ===== */
+/* ===== FILES FOR AI ASSISTANTS: ai/*.md and the latex skill (also used by tools/build-ai.js) ===== */
 const AI_TYPES={article:'art',book:'book',homework:'hw',beamer:'bm',exam:'exam',workspace:'ws'};
-const SKILL_MD="---\nname: latex-style\ndescription: Write or edit LaTeX (article, book, report, homework, Beamer, Vietnamese exam) using ready-made templates and one consistent style guide. Use when the user asks for a .tex document.\n---\n\n# LaTeX style\n\nDeliver complete .tex files that compile. The preamble always comes from a bundled template through `scripts/new.py`: do not read, retype or edit files in `assets/`.\n\n## New document\n\n1. Choose a template id: `TYPE-ENGINE-LANG`.\n   - TYPE: `article` (default), `book` (book, report, thesis), `homework`, `beamer`, `exam`, `workspace` (several note files sharing one preamble).\n   - ENGINE: `pdf` (pdfLaTeX) or `xe` (XeLaTeX). Default `pdf`; for `book` use `xe`.\n   - LANG: `vi` or `en`, the language of the document.\n   - `exam-pdf-vi` and `workspace-xe-vi` exist only like this. `book-xe-vi-min` and `book-xe-en-min` have no colours or decoration.\n2. Read exactly one rules file: `references/TYPE.md` (`workspace` uses `book.md`).\n3. Write the content only to `body.tex`: no preamble, no `\\begin{document}`, no `\\maketitle`.\n   - `book-xe` and `workspace`: one file per chapter, each starting with `\\chapter{...}`.\n   - `article`, `homework`: sources go in a `thebibliography` block at the end of the content. `book`: sources go in `refs.bib`.\n   - `beamer`: frames only; the title and outline frames are already there.\n4. Run the script from this skill's folder:\n\n```\npython3 scripts/new.py article-pdf-vi OUT --title \"...\" --author \"...\" --body body.tex\n```\n\n   Options: `--subtitle`, `--institution`, `--macros macros.tex` (`\\newcommand` lines), `--bib refs.bib`, `--set NAME=VALUE`, and `--body` again for each extra chapter. Homework: `--title` is the course; also `--set StudentID=...` and `--set Week=...`. Pass only values the user gave; ask for or leave the rest as placeholders.\n5. If a TeX engine is installed, run the compile command that the script prints and fix errors. Otherwise say that it was not compiled.\n6. Give the user the files. Do not paste the preamble into the chat.\n\nIf scripts cannot run here, copy the files of `assets/ID/` exactly and put the content in place.\n\n## Existing document\n\nRead the matching rules file and edit only what was asked. Add macros only in the `Custom names` block. Never replace the user's preamble unless asked.\n\n## Read only when needed\n\n- `references/macros.md`: standard macro definitions.\n- `references/slidev.md`: writing Beamer for Slidev, or converting it.\n- `references/full.md`: every rule with examples (long). Only for a full style review.\n";
+const SKILL_MD="---\nname: latex\ndescription: Write or edit LaTeX (article, book, report, homework, Beamer, Vietnamese exam) using ready-made templates and one consistent style guide. Use when the user asks for a .tex document or types /latex.\n---\n\n# LaTeX style\n\nDeliver complete .tex files that compile. The preamble always comes from a bundled template through `scripts/new.py`: do not read, retype or edit files in `assets/`.\n\n## Commands\n\nThe user may type `/latex` (or `@latex`) followed by keywords in any order, then the topic or a file. The keywords are optional; use the defaults below for what is missing, and never ask about them.\n\n| Typed | Do |\n|---|---|\n| `article`, `book`, `homework`, `beamer`, `exam`, `workspace` | New document of that type |\n| `pdf` or `xe`, `vi` or `en`, `min` | Engine, language, plain book |\n| `fix` + file | Correct the file by its rules (see Existing document) |\n| `review` + file | List the problems with rule codes from `references/full.md`; change nothing |\n| `slidev` + file | Convert Beamer by `references/slidev.md` |\n| nothing | Show this list with one example per line; do nothing else |\n\nExample: `/latex book xe en Galois theory, 3 chapters`.\n\n## New document\n\n1. Choose a template id: `TYPE-ENGINE-LANG`.\n   - TYPE: `article` (default), `book` (book, report, thesis), `homework`, `beamer`, `exam`, `workspace` (several note files sharing one preamble).\n   - ENGINE: `pdf` (pdfLaTeX) or `xe` (XeLaTeX). Default `pdf`; for `book` use `xe`.\n   - LANG: `vi` or `en`, the language of the document.\n   - `exam-pdf-vi` and `workspace-xe-vi` exist only like this. `book-xe-vi-min` and `book-xe-en-min` have no colours or decoration.\n2. Read exactly one rules file: `references/TYPE.md` (`workspace` uses `book.md`).\n3. Write the content only to `body.tex`: no preamble, no `\\begin{document}`, no `\\maketitle`.\n   - `book-xe` and `workspace`: one file per chapter, each starting with `\\chapter{...}`.\n   - `article`, `homework`: sources go in a `thebibliography` block at the end of the content. `book`: sources go in `refs.bib`.\n   - `beamer`: frames only; the title and outline frames are already there.\n4. Run the script from this skill's folder:\n\n```\npython3 scripts/new.py article-pdf-vi OUT --title \"...\" --author \"...\" --body body.tex\n```\n\n   Options: `--subtitle`, `--institution`, `--macros macros.tex` (`\\newcommand` lines), `--bib refs.bib`, `--set NAME=VALUE`, and `--body` again for each extra chapter. Homework: `--title` is the course; also `--set StudentID=...` and `--set Week=...`. Pass only values the user gave; ask for or leave the rest as placeholders.\n5. If a TeX engine is installed, run the compile command that the script prints and fix errors. Otherwise say that it was not compiled.\n6. Give the user the files. Do not paste the preamble into the chat.\n\nIf scripts cannot run here, copy the files of `assets/ID/` exactly and put the content in place.\n\n## Existing document\n\nRead the matching rules file and edit only what was asked. Add macros only in the `Custom names` block. Never replace the user's preamble unless asked.\n\n## Read only when needed\n\n- `references/macros.md`: standard macro definitions.\n- `references/slidev.md`: writing Beamer for Slidev, or converting it.\n- `references/full.md`: every rule with examples (long). Only for `review`.\n";
 const SKILL_PY=r`#!/usr/bin/env python3
 """Create a LaTeX project from a bundled template, so nobody has to retype a preamble.
 
@@ -2046,10 +2047,10 @@ function aiPages(){
   return out;
 }
 function skillFiles(){
-  const out=[{name:'latex-style/SKILL.md',data:SKILL_MD},{name:'latex-style/scripts/new.py',data:SKILL_PY}];
-  ['article','book','homework','beamer','exam'].forEach(k=>out.push({name:'latex-style/references/'+k+'.md',data:aiRulesFor(k)}));
-  out.push({name:'latex-style/references/macros.md',data:guideMacros()},{name:'latex-style/references/slidev.md',data:guideBeamer()},{name:'latex-style/references/full.md',data:guide()});
-  aiTemplates().forEach(t=>t.files.forEach(f=>out.push({name:'latex-style/assets/'+t.id+'/'+f.n.replace(/^\./,'dot-'),data:f.c})));
+  const out=[{name:'latex/SKILL.md',data:SKILL_MD},{name:'latex/scripts/new.py',data:SKILL_PY}];
+  ['article','book','homework','beamer','exam'].forEach(k=>out.push({name:'latex/references/'+k+'.md',data:aiRulesFor(k)}));
+  out.push({name:'latex/references/macros.md',data:guideMacros()},{name:'latex/references/slidev.md',data:guideBeamer()},{name:'latex/references/full.md',data:guide()});
+  aiTemplates().forEach(t=>t.files.forEach(f=>out.push({name:'latex/assets/'+t.id+'/'+f.n.replace(/^\./,'dot-'),data:f.c})));
   return out;
 }
 </script>
@@ -2092,13 +2093,22 @@ function skillFiles(){
       '<tr><td><b>Beamer → Slidev</b></td><td>To write Beamer that converts cleanly, and to convert it to <a href="https://sli.dev/" target="_blank" rel="noopener">Slidev</a></td></tr>' +
       '<tr><td><b>Macros</b></td><td>When the AI has to declare symbols such as PSL or Hom</td></tr>' +
       '<tr><td><b>Full</b></td><td>To have a finished text reviewed against every rule</td></tr></tbody></table></div>' +
-      '<p><b>To get finished files without copying anything</b>, install the <b>latex-style skill</b> once: open <b>AI prompt</b>, press <b>Download skill (.zip)</b>, then upload that file.</p>' +
+      '<p><b>To get finished files without copying anything</b>, install the <b>latex skill</b> once: open <b>AI prompt</b>, press <b>Download skill (.zip)</b>, then upload that file.</p>' +
       '<div class="tw"><table><thead><tr><th>Assistant</th><th>Install the skill</th></tr></thead><tbody>' +
       '<tr><td>Claude</td><td>Settings → Capabilities: turn on file creation. Then Customize → Skills → upload the zip</td></tr>' +
       '<tr><td>Gemini</td><td>Web or Mac app: Settings → Skills → Upload</td></tr>' +
       '<tr><td>ChatGPT</td><td>Skills → Add → Upload from your computer (Business, Enterprise, Edu and Healthcare workspaces). On other plans use the link below</td></tr>' +
       '<tr><td>Claude Code, Gemini CLI</td><td>Unzip into <code>.claude/skills/</code> or <code>.agents/skills/</code></td></tr></tbody></table></div>' +
-      '<p>Then ask, for example: &quot;Use latex-style to write an article in Vietnamese about compact operators.&quot;</p>' +
+      '<p>Then type a command. Keywords can be in any order, and you can leave out the ones you do not need:</p>' +
+      '<div class="tw"><table><thead><tr><th>Type</th><th>Result</th></tr></thead><tbody>' +
+      '<tr><td><code>/latex article vi compact operators</code></td><td>A finished article in Vietnamese</td></tr>' +
+      '<tr><td><code>/latex book xe en Galois theory</code></td><td>A XeLaTeX book in English; add <code>min</code> for the plain version</td></tr>' +
+      '<tr><td><code>/latex homework</code>, <code>beamer</code>, <code>exam</code>, <code>workspace</code></td><td>The other document types</td></tr>' +
+      '<tr><td><code>/latex fix</code> + file</td><td>Corrects the file by the rules and keeps your preamble</td></tr>' +
+      '<tr><td><code>/latex review</code> + file</td><td>Lists the problems with rule codes, changes nothing</td></tr>' +
+      '<tr><td><code>/latex slidev</code> + file</td><td>Converts Beamer to Slidev</td></tr>' +
+      '<tr><td><code>/latex</code></td><td>Shows this list</td></tr></tbody></table></div>' +
+      '<p>In Claude Code type <code>/latex</code>. In Gemini type <code>/</code> and pick the skill (Google may change this to <code>@</code>). In ChatGPT type <code>@latex</code>. In the Claude app, if <code>/latex</code> is not offered, write &quot;use the latex skill&quot; followed by the same keywords.</p>' +
       '<p><b>No skills?</b> Press <b>Copy link for AI</b> and send that line to an assistant that can open web pages. All files are listed in <a href="llms.txt">llms.txt</a>.</p>' +
       '<p>Give the AI your template too. With a template that follows the rules it only adds lines to the <code>Custom names</code> block; with no template, or one that breaks the rules, it rewrites the preamble.</p>' },
     { id: 'slides', t: 'Slides with Slidev', h:
@@ -3211,6 +3221,7 @@ function skillFiles(){
     return '<div class="page-h"><h1>AI prompt</h1><span class="count" id="ai-count">' + count(aiText(k).split('\n').length, 'line', 'lines') + '</span></div>' +
       '<section class="how" style="max-width:none;margin-bottom:26px"><h2>Finished files, no copying</h2>' +
         '<p><b>Skill</b> (best): install once in Claude, ChatGPT or Gemini. The assistant copies the template with a script, so it never spends tokens on the preamble. <a href="#/how-to/ai">How to install</a></p>' +
+        '<p>Then type a command: <code>/latex article vi compact operators</code>, <code>/latex book xe en Galois theory</code>, <code>/latex fix</code> with a file. <a href="#/how-to/ai">All commands</a></p>' +
         '<div class="acts" style="margin:12px 0 18px"><button class="btn solid" data-act="dl-skill" title="One package for Claude, ChatGPT and Gemini"><i class="ti ti-package" aria-hidden="true"></i>Download skill (.zip)</button></div>' +
         '<p><b>Link</b>: for an assistant that can open web pages. The page holds the rules and one template.</p>' +
         '<div class="filters-bar">' + seg('ait', 'Document', AI_DOC, 'grow') +
@@ -3479,7 +3490,7 @@ function skillFiles(){
       else if (d.act === 'dl-zip') { downloadTemplateZip(); }
       else if (d.act === 'dl-starter') { saveBlob('slidev-starter.zip', zipBlob(Object.keys(SLIDEV_STARTER).map(function (n) { return { name: 'slidev-starter/' + n, data: SLIDEV_STARTER[n] }; }))); }
       else if (d.act === 'dl-euler') { download('euler-katex.css', SLIDEV_STARTER['euler-katex.css']); }
-      else if (d.act === 'dl-skill') { saveBlob('latex-style.zip', zipBlob(skillFiles())); }
+      else if (d.act === 'dl-skill') { saveBlob('latex.zip', zipBlob(skillFiles())); }
       else if (d.act === 'toggle-min') { toggleMin(); }
       else if (d.act === 'print') { window.print(); }
       else if (d.act === 'reset-checks') { state.done.clear(); persist(); render(); }

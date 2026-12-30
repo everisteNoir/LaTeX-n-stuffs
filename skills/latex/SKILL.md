@@ -1,11 +1,26 @@
 ---
-name: latex-style
-description: Write or edit LaTeX (article, book, report, homework, Beamer, Vietnamese exam) using ready-made templates and one consistent style guide. Use when the user asks for a .tex document.
+name: latex
+description: Write or edit LaTeX (article, book, report, homework, Beamer, Vietnamese exam) using ready-made templates and one consistent style guide. Use when the user asks for a .tex document or types /latex.
 ---
 
 # LaTeX style
 
 Deliver complete .tex files that compile. The preamble always comes from a bundled template through `scripts/new.py`: do not read, retype or edit files in `assets/`.
+
+## Commands
+
+The user may type `/latex` (or `@latex`) followed by keywords in any order, then the topic or a file. The keywords are optional; use the defaults below for what is missing, and never ask about them.
+
+| Typed | Do |
+|---|---|
+| `article`, `book`, `homework`, `beamer`, `exam`, `workspace` | New document of that type |
+| `pdf` or `xe`, `vi` or `en`, `min` | Engine, language, plain book |
+| `fix` + file | Correct the file by its rules (see Existing document) |
+| `review` + file | List the problems with rule codes from `references/full.md`; change nothing |
+| `slidev` + file | Convert Beamer by `references/slidev.md` |
+| nothing | Show this list with one example per line; do nothing else |
+
+Example: `/latex book xe en Galois theory, 3 chapters`.
 
 ## New document
 
@@ -39,4 +54,4 @@ Read the matching rules file and edit only what was asked. Add macros only in th
 
 - `references/macros.md`: standard macro definitions.
 - `references/slidev.md`: writing Beamer for Slidev, or converting it.
-- `references/full.md`: every rule with examples (long). Only for a full style review.
+- `references/full.md`: every rule with examples (long). Only for `review`.
