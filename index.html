@@ -391,6 +391,8 @@ select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .tpl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0}
 .tpl-meta .tags{display:flex;flex-wrap:wrap;gap:6px}
 
+#ai-tpl{display:flex;flex-wrap:wrap;gap:16px 20px}
+#ai-tpl[hidden]{display:none}
 /* Segmented filter bar — macOS/iOS control: quiet track, raised sliding knob */
 .filters-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 20px;padding:14px 16px 15px;
   margin:0 0 16px;border:1px solid var(--line);border-radius:14px;
@@ -1146,7 +1148,6 @@ const CONV=r`- Packages: \usepackage{hyperref} (never hidelinks); \usepackage[ca
 - Theorems: proof directly under its statement (no blank line); one blank line between all other blocks.
 - Lists: anything numbered uses enumerate (never typed by hand); bullets use itemize. Labels (a),(b) by default, (i),(ii) inside theorem-like environments; nested: outer (a), inner (i). Load enumitem and etoolbox. If a list opens a proof, a theorem-like environment or sol with no lead-in sentence, write \mbox{ } (with the space) after \begin{...}, then a blank line (keep it), then the list. Write the directions of an if-and-only-if proof as paragraphs starting with ($\implies$) and ($\impliedby$), not as a list.
 - Symbols: \le and \ge (never \leq, \geq; \leqslant, \geqslant, \nleq, \ngeq are allowed). Absolute values: \lvert x\rvert. Norms: \|v\| (never |, ||, \Vert, \lVert, \rVert). Greatest common divisor \gcd(a,b) and least common multiple \lcm(a,b), never (a,b) or [a,b] for them; an open interval or an ordered pair stays (a,b) when announced first ("the interval (a,b)"). Logic arrows: \implies, \impliedby, \iff (never \Rightarrow, \Leftarrow, \Leftrightarrow) except where space is tight.`;
-const templateMd=t=>'\n## Template: '+t.title+'\nCopy these files verbatim; do not rewrite, reorder or remove preamble lines.\n'+t.files.map(f=>'\n### '+f.n+'\n```'+(f.n.endsWith('.tex')?'latex':'')+'\n'+f.c.replace(/\n$/,'')+'\n```\n').join('');
 const BIB=`@article{smith2020,
   author  = {Smith, John and Nguyen, An},
   title   = {An Example Article},
@@ -1852,6 +1853,205 @@ TPL.push(CUSTOM_EXAM);
 TPL.push(CUSTOM_WS);
 TPL.forEach(x=>{if(x.t=='bm')x.noteHtml='Written to convert to <a href="https://sli.dev/" target="_blank" rel="noopener">Slidev</a>: use only the constructs of rules SLD-01 to SLD-16 (including the optional <code>%! topic:</code> comment) and the <b>Beamer → Slidev</b> AI prompt. No bibliography file is needed.';});
 TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map(f=>f.c).join('\n')});
+/* ===== FILES FOR AI ASSISTANTS: ai/*.md and the latex-style skill (also used by tools/build-ai.js) ===== */
+const AI_TYPES={article:'art',book:'book',homework:'hw',beamer:'bm',exam:'exam',workspace:'ws'};
+const SKILL_MD="---\nname: latex-style\ndescription: Write or edit LaTeX (article, book, report, homework, Beamer, Vietnamese exam) using ready-made templates and one consistent style guide. Use when the user asks for a .tex document.\n---\n\n# LaTeX style\n\nDeliver complete .tex files that compile. The preamble always comes from a bundled template through `scripts/new.py`: do not read, retype or edit files in `assets/`.\n\n## New document\n\n1. Choose a template id: `TYPE-ENGINE-LANG`.\n   - TYPE: `article` (default), `book` (book, report, thesis), `homework`, `beamer`, `exam`, `workspace` (several note files sharing one preamble).\n   - ENGINE: `pdf` (pdfLaTeX) or `xe` (XeLaTeX). Default `pdf`; for `book` use `xe`.\n   - LANG: `vi` or `en`, the language of the document.\n   - `exam-pdf-vi` and `workspace-xe-vi` exist only like this. `book-xe-vi-min` and `book-xe-en-min` have no colours or decoration.\n2. Read exactly one rules file: `references/TYPE.md` (`workspace` uses `book.md`).\n3. Write the content only to `body.tex`: no preamble, no `\\begin{document}`, no `\\maketitle`.\n   - `book-xe` and `workspace`: one file per chapter, each starting with `\\chapter{...}`.\n   - `article`, `homework`: sources go in a `thebibliography` block at the end of the content. `book`: sources go in `refs.bib`.\n   - `beamer`: frames only; the title and outline frames are already there.\n4. Run the script from this skill's folder:\n\n```\npython3 scripts/new.py article-pdf-vi OUT --title \"...\" --author \"...\" --body body.tex\n```\n\n   Options: `--subtitle`, `--institution`, `--macros macros.tex` (`\\newcommand` lines), `--bib refs.bib`, `--set NAME=VALUE`, and `--body` again for each extra chapter. Homework: `--title` is the course; also `--set StudentID=...` and `--set Week=...`. Pass only values the user gave; ask for or leave the rest as placeholders.\n5. If a TeX engine is installed, run the compile command that the script prints and fix errors. Otherwise say that it was not compiled.\n6. Give the user the files. Do not paste the preamble into the chat.\n\nIf scripts cannot run here, copy the files of `assets/ID/` exactly and put the content in place.\n\n## Existing document\n\nRead the matching rules file and edit only what was asked. Add macros only in the `Custom names` block. Never replace the user's preamble unless asked.\n\n## Read only when needed\n\n- `references/macros.md`: standard macro definitions.\n- `references/slidev.md`: writing Beamer for Slidev, or converting it.\n- `references/full.md`: every rule with examples (long). Only for a full style review.\n";
+const SKILL_PY=r`#!/usr/bin/env python3
+"""Create a LaTeX project from a bundled template, so nobody has to retype a preamble.
+
+  python3 new.py list
+  python3 new.py article-xe-vi OUT --title "..." --author "..." --body body.tex
+
+--body    file with the content only (no preamble). Book and workspace: repeat it, one file per chapter.
+--macros  file with \\newcommand lines, placed in the Custom names block.
+--bib     refs.bib for book and workspace.
+--set     NAME=VALUE changes any \\newcommand{\\NAME}{...} or \\NAME{...} of the template (repeatable).
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
+FIELDS = {  # first name that exists in the template wins
+    "title": ["DocTitle", "Course", "KyThi", "title"],
+    "subtitle": ["DocSubtitle"],
+    "author": ["DocAuthor", "StudentName", "author"],
+    "institution": ["DocInstitution", "TenTruong", "institute"],
+}
+# type: (main file, start line, end line); the content goes between the two lines
+BODY = {
+    "article": ("main.tex", r"\\maketitle", r"%?\\begin\{thebibliography\}.*|\\end\{document\}"),
+    "homework": ("main.tex", r"\\maketitle", r"%% .*|\\end\{document\}"),
+    "beamer": ("main.tex", r"  \\tableofcontents", r"\\end\{document\}"),
+    "exam": ("Template_De_Kiem_Tra.tex", r"\\input\{Header1st\}", r"\\end\{document\}"),
+    "book-pdf": ("main.tex", r"\\tableofcontents", r"%% .*"),
+}
+
+
+def fail(msg):
+    sys.exit("error: " + msg)
+
+
+def set_field(files, names, value):
+    for name in names:
+        for pat in (r"^(\\newcommand\{\\%s\}\{).*?(\})(?=\s*(?:%%.*)?$)" % name, r"^(\\%s\{).*?(\})(?=\s*(?:%%.*)?$)" % name):
+            for path, text in files.items():
+                new, n = re.subn(pat, lambda m: m[1] + value + m[2], text, count=1, flags=re.M)
+                if n:
+                    files[path] = new
+                    return True
+    return False
+
+
+def line_at(lines, pattern, start=0):
+    for i in range(start, len(lines)):
+        if re.fullmatch(pattern, lines[i]):
+            return i
+    fail("template marker not found: " + pattern)
+
+
+def put_body(files, kind, body):
+    path, first, last = BODY[kind]
+    lines = files[path].split("\n")
+    a = line_at(lines, first)
+    if kind == "beamer":
+        a = line_at(lines, r"\\end\{frame\}", a)
+    b = line_at(lines, last, a + 1)
+    tail = lines[b:]
+    if "\\begin{thebibliography}" in body:  # the content brings its own bibliography
+        tail = tail[line_at(tail, r"\\end\{document\}"):]
+    files[path] = "\n".join(lines[: a + 1] + ["", body.strip("\n"), ""] + tail)
+
+
+def put_chapters(files, bodies, folder, main):
+    for i, body in enumerate(bodies, 1):
+        root = ("../" if folder else "") + main
+        files["%schapter%d.tex" % (folder, i)] = "%% !TEX root = %s\n\n%s\n" % (root, body.strip("\n"))
+    lines = [x for x in files[main].split("\n") if not re.fullmatch(r"%\\input\{.*chapter\d+\}", x)]
+    at = line_at(lines, r"\\input\{.*chapter1\}")
+    lines[at : at + 1] = ["\\input{%schapter%d}" % (folder, i) for i in range(1, len(bodies) + 1)]
+    files[main] = "\n".join(lines)
+
+
+def main():
+    ids = sorted(p.name for p in ASSETS.iterdir() if p.is_dir())
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("template", help="list, or one of: " + ", ".join(ids))
+    ap.add_argument("out", nargs="?", help="output folder")
+    for f in FIELDS:
+        ap.add_argument("--" + f)
+    ap.add_argument("--body", action="append", default=[])
+    ap.add_argument("--macros")
+    ap.add_argument("--bib")
+    ap.add_argument("--set", action="append", default=[], metavar="NAME=VALUE")
+    ap.add_argument("--force", action="store_true", help="overwrite existing files")
+    a = ap.parse_args()
+    if a.template == "list":
+        print("\n".join(ids))
+        return
+    if a.template not in ids:
+        fail("unknown template %s; choose one of: %s" % (a.template, ", ".join(ids)))
+    if not a.out:
+        fail("give an output folder")
+
+    src = ASSETS / a.template
+    files = {}
+    for p in sorted(src.rglob("*")):
+        if p.is_file():
+            files[p.relative_to(src).as_posix().replace("dot-", ".")] = p.read_text(encoding="utf-8")
+    kind = "book-pdf" if a.template.startswith("book-pdf") else a.template.split("-")[0]
+    multi = kind in ("book", "workspace")
+    folder = "my-notes/" if kind == "workspace" else ""
+    root = "my-notes.tex" if kind == "workspace" else BODY[kind][0] if kind in BODY else "main.tex"
+    read = lambda f: Path(f).read_text(encoding="utf-8")
+
+    bodies = [read(f) for f in a.body]
+    for b in bodies:
+        if "\\documentclass" in b or "\\begin{document}" in b:
+            fail("--body must hold the content only, without preamble or \\begin{document}")
+    if len(bodies) > 1 and not multi:
+        fail("only book-xe and workspace take more than one --body")
+
+    for f, names in FIELDS.items():
+        v = getattr(a, f)
+        if v is not None and not set_field(files, names, v):
+            print("note: this template has no field for --" + f)
+    for s in a.set:
+        name, eq, v = s.partition("=")
+        if not eq or not set_field(files, [re.escape(name.lstrip("\\"))], v):
+            fail("cannot set " + s)
+
+    if a.macros:
+        for path, text in files.items():
+            m = re.search(r"^% --- Custom names .*$", text, re.M)
+            if m:
+                files[path] = text[: m.end()] + "\n" + read(a.macros).strip("\n") + text[m.end() :]
+                break
+        else:
+            fail("this template has no Custom names block")
+
+    if bodies:
+        put_chapters(files, bodies, folder, root) if multi else put_body(files, kind, bodies[0])
+    if kind in ("book", "book-pdf", "workspace"):
+        if a.bib:
+            files[folder + "refs.bib"] = read(a.bib)
+        elif bodies:  # no sources: do not print the sample bibliography
+            files.pop(folder + "refs.bib", None)
+            files[root] = re.sub(r"^(\\(?:addcontentsline\{toc\}\{chapter\}|nocite|bibliography(?:style)?)\b.*)$", r"%\1", files[root], flags=re.M)
+    elif a.bib:
+        fail("this template keeps its bibliography inside the file: put thebibliography at the end of --body")
+
+    out = Path(a.out)
+    clash = [f for f in files if (out / f).exists()]
+    if clash and not a.force:
+        fail("already exists (use --force): " + ", ".join(clash))
+    for f, text in files.items():
+        (out / f).parent.mkdir(parents=True, exist_ok=True)
+        (out / f).write_text(text, encoding="utf-8")
+        print(out / f)
+    engine = "pdflatex" if "-pdf-" in a.template else "xelatex"
+    bib = " && bibtex " + root[:-4] if folder + "refs.bib" in files else ""
+    print("compile: %s %s%s && %s %s && %s %s" % (engine, root, bib, engine, root, engine, root))
+
+
+if __name__ == "__main__":
+    main()
+`;
+/* Stable list: ids like book-xe-vi-min, independent of the Minimal switch, with the sample refs.bib for books. */
+function aiTemplates(){
+  const base=TPL.filter(x=>!/^book-xe/.test(x.id)).concat([CUSTOM_BOOK,CUSTOM_BOOK_EN]).map(x=>[x,'']).concat([[CUSTOM_BOOK_MIN,'-min'],[CUSTOM_BOOK_EN_MIN,'-min']]);
+  return base.map(([x,min])=>{
+    const type=Object.keys(AI_TYPES).find(k=>AI_TYPES[k]==x.t);
+    return {id:type+'-'+x.e+'-'+x.l+min,type,title:x.title,guide:x.guide,files:x.files.concat(x.t=='book'?[{n:'refs.bib',c:BIB}]:[])};
+  });
+}
+const plainText=h=>h.replace(/<[^>]*>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+/* Drops comment-only lines except the ones that carry meaning, to save tokens. */
+const stripComments=c=>c.split('\n').filter(l=>!/^\s*%/.test(l)||/^%( ---.*Custom names|! | !TEX)/.test(l)).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+function aiRulesFor(type){
+  if(type=='article')return guideArticle();
+  if(type=='book'||type=='workspace')return guideBook();
+  if(type=='homework')return guideCommon()+'\n## Homework\n'+CONV.split('\n').filter(l=>/Homework/.test(l)).join('\n')+'\n';
+  if(type=='beamer')return guideCommon()+'\n## Beamer\n- Use the environments that Beamer already has: theorem, lemma, corollary, definition, example, proof, plus proposition and remark from the template.\n- One idea per frame; reveal with \\pause only; no \\only, \\onslide or custom overlays.\n- Figures are PNG or SVG files. References are a plain itemize frame at the end, without \\cite.\n';
+  return '# Vietnamese exam\n'+CUSTOM_EXAM.guide.map(g=>'- '+plainText(g)).join('\n')+'\n';
+}
+/* name -> [title, text]; one file per template so an assistant reads only what it needs */
+function aiPages(){
+  const out={common:['Rules for any LaTeX document',guideCommon()],full:['Every rule, convention and the checklist',guide()],macros:['Macro definitions',guideMacros()],slidev:['Beamer to Slidev',guideBeamer()]};
+  aiTemplates().filter(t=>t.type!='workspace').forEach(t=>{
+    out[t.id]=[t.title,aiRulesFor(t.type)+'\n## Template: '+t.title+'\nReturn the finished document as complete files that compile. Copy the preamble below exactly; replace the placeholders and add the content.\n'+
+      t.files.map(f=>'\n### '+f.n+'\n```'+(/\.tex$/.test(f.n)?'latex':'bibtex')+'\n'+(/\.tex$/.test(f.n)?stripComments(f.c):f.c.trim())+'\n```\n').join('')];
+  });
+  return out;
+}
+function skillFiles(){
+  const out=[{name:'latex-style/SKILL.md',data:SKILL_MD},{name:'latex-style/scripts/new.py',data:SKILL_PY}];
+  ['article','book','homework','beamer','exam'].forEach(k=>out.push({name:'latex-style/references/'+k+'.md',data:aiRulesFor(k)}));
+  out.push({name:'latex-style/references/macros.md',data:guideMacros()},{name:'latex-style/references/slidev.md',data:guideBeamer()},{name:'latex-style/references/full.md',data:guide()});
+  aiTemplates().forEach(t=>t.files.forEach(f=>out.push({name:'latex-style/assets/'+t.id+'/'+f.n.replace(/^\./,'dot-'),data:f.c})));
+  return out;
+}
 </script>
 <script>
 /* ============================================================
@@ -1892,7 +2092,14 @@ TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map
       '<tr><td><b>Beamer → Slidev</b></td><td>To write Beamer that converts cleanly, and to convert it to <a href="https://sli.dev/" target="_blank" rel="noopener">Slidev</a></td></tr>' +
       '<tr><td><b>Macros</b></td><td>When the AI has to declare symbols such as PSL or Hom</td></tr>' +
       '<tr><td><b>Full</b></td><td>To have a finished text reviewed against every rule</td></tr></tbody></table></div>' +
-      '<p><b>Article</b> and <b>Book/Report</b> already carry the template files (choose its engine and language). If your assistant can open web pages, press <b>Copy link for AI</b> and send that one line instead of the whole prompt. The plain-text files are listed in <a href="llms.txt">llms.txt</a>.</p>' +
+      '<p><b>To get finished files without copying anything</b>, install the <b>latex-style skill</b> once: open <b>AI prompt</b>, press <b>Download skill (.zip)</b>, then upload that file.</p>' +
+      '<div class="tw"><table><thead><tr><th>Assistant</th><th>Install the skill</th></tr></thead><tbody>' +
+      '<tr><td>Claude</td><td>Settings → Capabilities: turn on file creation. Then Customize → Skills → upload the zip</td></tr>' +
+      '<tr><td>Gemini</td><td>Web or Mac app: Settings → Skills → Upload</td></tr>' +
+      '<tr><td>ChatGPT</td><td>Skills → Add → Upload from your computer (Business, Enterprise, Edu and Healthcare workspaces). On other plans use the link below</td></tr>' +
+      '<tr><td>Claude Code, Gemini CLI</td><td>Unzip into <code>.claude/skills/</code> or <code>.agents/skills/</code></td></tr></tbody></table></div>' +
+      '<p>Then ask, for example: &quot;Use latex-style to write an article in Vietnamese about compact operators.&quot;</p>' +
+      '<p><b>No skills?</b> Press <b>Copy link for AI</b> and send that line to an assistant that can open web pages. All files are listed in <a href="llms.txt">llms.txt</a>.</p>' +
       '<p>Give the AI your template too. With a template that follows the rules it only adds lines to the <code>Custom names</code> block; with no template, or one that breaks the rules, it rewrites the preamble.</p>' },
     { id: 'slides', t: 'Slides with Slidev', h:
       '<p><a href="https://sli.dev/" target="_blank" rel="noopener">Slidev</a> builds slides from Markdown, with KaTeX for formulas. The Beamer template and the rules SLD-01 to SLD-16 keep Beamer inside a subset that maps one-to-one to Slidev, and the rules SLX-01 to SLX-16 make the result minimalist, animated and mathematical.</p>' +
@@ -1936,7 +2143,7 @@ TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map
     view: 'rules', group: null, rule: null, macro: null,
     tpl: null, file: null, tsub: 'source', sub: 'pitfalls',
     mode: 'any', level: 'all', tt: 'art', te: 'pdf', tl: 'en',
-    ai: 'common', aie: 'pdf', ail: 'vi', min: false, exClosed: {}, exMobile: false, exFocus: 0, theme: 'dark', done: new Set(), q: '', rail: null
+    ai: 'common', ait: 'article', aie: 'pdf', ail: 'vi', min: false, exClosed: {}, exMobile: false, exFocus: 0, theme: 'dark', done: new Set(), q: '', rail: null
   };
 
   var store = [];
@@ -1956,7 +2163,7 @@ TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map
     try {
       localStorage.setItem(KEY, JSON.stringify({
         theme: state.theme, done: Array.from(state.done), rail: state.rail,
-        mode: state.mode, level: state.level, tt: state.tt, te: state.te, tl: state.tl, min: state.min, aie: state.aie, ail: state.ail,
+        mode: state.mode, level: state.level, tt: state.tt, te: state.te, tl: state.tl, min: state.min, ait: state.ait, aie: state.aie, ail: state.ail,
         route: { view: state.view, group: state.group, macro: state.macro, tpl: state.tpl, sub: state.sub }
       }));
     } catch (_) {}
@@ -1966,7 +2173,7 @@ TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map
       var v = JSON.parse(localStorage.getItem(KEY) || '{}');
       if (v.theme === 'light' || v.theme === 'dark') state.theme = v.theme;
       if (Array.isArray(v.done)) state.done = new Set(v.done);
-      ['mode', 'level', 'tt', 'te', 'tl', 'sub', 'aie', 'ail'].forEach(function (k) { if (typeof v[k] === 'string') state[k] = v[k]; });
+      ['mode', 'level', 'tt', 'te', 'tl', 'sub', 'ait', 'aie', 'ail'].forEach(function (k) { if (typeof v[k] === 'string') state[k] = v[k]; });
       if (typeof v.min === 'boolean') state.min = v.min;
       if (!TTPL.some(function (o) { return o[0] === state.tt; })) state.tt = 'art';
       if (!TEN.some(function (o) { return o[0] === state.te; })) state.te = 'pdf';
@@ -2895,12 +3102,13 @@ TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map
   function pickSegment(btn) {
     var key = btn.getAttribute('data-seg'), val = btn.getAttribute('data-v');
     if (!key || state[key] === val || btn.disabled) return;
-    if (key === 'ai' || key === 'aie' || key === 'ail') {
+    if (key === 'ai' || key === 'ait' || key === 'aie' || key === 'ail') {
       state[key] = val;
       var segA = btn.closest('.seg');
       Array.prototype.forEach.call(segA.querySelectorAll('.seg-btn'), function (b) { var on = b === btn; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
       revealSeg(segA, btn); positionKnob(segA);
-      var opts = document.getElementById('ai-tpl'); if (opts) opts.hidden = !(state.ai === 'article' || state.ai === 'book');
+      var opts = document.getElementById('ai-tpl'); if (opts) opts.hidden = state.ait === 'exam';
+      var lk = document.getElementById('ai-link'); if (lk) lk.innerHTML = aiLinkHtml();
       var bd = document.getElementById('ai-body'); if (bd) bd.innerHTML = aiBodyHtml();
       var ct = document.getElementById('ai-count'); if (ct) ct.textContent = count(aiText(state.ai).split('\n').length, 'line', 'lines');
       persist();
@@ -2967,27 +3175,26 @@ TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map
   var AI_FILE = { common: 'latex-rules-common.md', article: 'latex-rules-article.md', book: 'latex-rules-book.md', beamer: 'beamer-to-slidev.md', full: 'latex-rules.md', macros: 'latex-macros.md' };
   var AI_HINT = {
     common: 'The short set that applies to every template: 9 lines to paste into a system prompt.',
-    article: 'Common plus the Article rules and the full template file, so the AI copies it instead of guessing.',
-    book: 'Common plus the Book/Report rules and the full template files (follows the Minimal switch on Templates).',
+    article: 'Common plus the Article rules: full environment names, sec/subsec labels, bibliography inside the file.',
+    book: 'Common plus the Book/Report rules: short environment names, chapter labels, refs.bib.',
     beamer: 'Rules for writing Beamer that converts cleanly, plus instructions to convert it to <a href="https://sli.dev/" target="_blank" rel="noopener">Slidev</a> (Markdown slides) with a minimalist, animated, mathematical design. Paste it together with Common, and download the starter kit below to run the result.',
     full: 'Every rule with its Don\'t / Do examples, the conventions, common mistakes and the checklist.',
     macros: 'Standard definitions from the Macro Pack. Paste next to Common: the AI declares only what it uses, in the Custom names block.'
   };
-  function aiText(k) { return aiRules(k) + tplBlock(k); }
-  function tplBlock(k) {
-    if (k !== 'article' && k !== 'book') return '';
-    var t = TPL.filter(function (x) { return x.t === (k === 'book' ? 'book' : 'art') && x.e === state.aie && x.l === state.ail; })[0];
-    return t ? templateMd(t) : '';
-  }
-  function aiRules(k) { return k === 'article' ? guideArticle() : k === 'book' ? guideBook() : k === 'beamer' ? guideBeamer() : k === 'full' ? guide() : k === 'macros' ? guideMacros() : guideCommon(); }
-  function aiLink(k) {
+  function aiText(k) { return k === 'article' ? guideArticle() : k === 'book' ? guideBook() : k === 'beamer' ? guideBeamer() : k === 'full' ? guide() : k === 'macros' ? guideMacros() : guideCommon(); }
+  var AI_DOC = [['article', 'Article'], ['book', 'Book/Report'], ['homework', 'Homework'], ['beamer', 'Beamer'], ['exam', 'Exam']];
+  function aiLink() {
     var base = /^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://latex-n-stuffs.pages.dev/';
-    return 'Read ' + base + 'ai/' + k + '.md and follow it exactly when writing my LaTeX. Copy the template in it verbatim.';
+    var id = state.ait === 'exam' ? 'exam-pdf-vi' : state.ait + '-' + state.aie + '-' + state.ail + (state.ait === 'book' && state.aie === 'xe' && state.min ? '-min' : '');
+    return 'Read ' + base + 'ai/' + id + '.md and follow it exactly. Return complete .tex files that compile, with the template preamble copied exactly.';
+  }
+  function aiLinkHtml() {
+    return cpBtn(aiLink(), 'Copy link for AI') + '<span class="meta">' + esc(aiLink().match(/ai\/\S+\.md/)[0]) + '</span>';
   }
   function aiBodyHtml() {
     var k = state.ai || 'common', g = aiText(k);
     return '<p class="hint">' + AI_HINT[k] + '</p>' +
-      '<div class="acts" style="margin:14px 0">' + cpBtn(g, 'Copy', 'solid') + cpBtn(aiLink(k), 'Copy link for AI') + dlBtn(AI_FILE[k], g, 'Download ' + AI_FILE[k]) +
+      '<div class="acts" style="margin:14px 0">' + cpBtn(g, 'Copy', 'solid') + dlBtn(AI_FILE[k], g, 'Download ' + AI_FILE[k]) +
       (k === 'beamer' ? '<button class="btn" data-act="dl-starter" title="Slidev project: Mali font, Euler math, Theorem, Block, Plot and Geo components"><i class="ti ti-package" aria-hidden="true"></i>Download slidev-starter.zip</button>' +
         '<button class="btn" data-act="dl-euler" title="Euler math font for KaTeX (letters and digits, offline)"><i class="ti ti-download" aria-hidden="true"></i>Download euler-katex.css</button>' : '') + '</div>' +
       '<pre class="src" style="border:1px solid var(--line);border-radius:10px;max-height:min(64vh,620px)">' + esc(g) + '</pre>';
@@ -3002,8 +3209,16 @@ TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map
   function viewAI() {
     var k = state.ai || 'common';
     return '<div class="page-h"><h1>AI prompt</h1><span class="count" id="ai-count">' + count(aiText(k).split('\n').length, 'line', 'lines') + '</span></div>' +
-      '<div class="filters-bar">' + seg('ai', 'Rule set', AI_OPTS, 'grow') +
-        '<div id="ai-tpl" style="display:contents"' + (k === 'article' || k === 'book' ? '' : ' hidden') + '>' + seg('aie', 'Template engine', TEN) + seg('ail', 'Template language', TLANG) + '</div></div>' +
+      '<section class="how" style="max-width:none;margin-bottom:26px"><h2>Finished files, no copying</h2>' +
+        '<p><b>Skill</b> (best): install once in Claude, ChatGPT or Gemini. The assistant copies the template with a script, so it never spends tokens on the preamble. <a href="#/how-to/ai">How to install</a></p>' +
+        '<div class="acts" style="margin:12px 0 18px"><button class="btn solid" data-act="dl-skill" title="One package for Claude, ChatGPT and Gemini"><i class="ti ti-package" aria-hidden="true"></i>Download skill (.zip)</button></div>' +
+        '<p><b>Link</b>: for an assistant that can open web pages. The page holds the rules and one template.</p>' +
+        '<div class="filters-bar">' + seg('ait', 'Document', AI_DOC, 'grow') +
+          '<div id="ai-tpl"' + (state.ait === 'exam' ? ' hidden' : '') + '>' + seg('aie', 'Engine', TEN) + seg('ail', 'Language', TLANG) + '</div>' +
+          '<div class="acts" id="ai-link">' + aiLinkHtml() + '</div></div>' +
+      '</section>' +
+      '<section class="how" style="max-width:none;margin-bottom:14px"><h2>Rules only</h2><p>Paste into any assistant together with your own template.</p></section>' +
+      '<div class="filters-bar">' + seg('ai', 'Rule set', AI_OPTS, 'grow') + '</div>' +
       '<div id="ai-body">' + aiBodyHtml() + '</div>';
   }
 
@@ -3264,6 +3479,7 @@ TPL.forEach(x=>{if(!x.files)x.files=[{n:'main.tex',c:x.code}];x.code=x.files.map
       else if (d.act === 'dl-zip') { downloadTemplateZip(); }
       else if (d.act === 'dl-starter') { saveBlob('slidev-starter.zip', zipBlob(Object.keys(SLIDEV_STARTER).map(function (n) { return { name: 'slidev-starter/' + n, data: SLIDEV_STARTER[n] }; }))); }
       else if (d.act === 'dl-euler') { download('euler-katex.css', SLIDEV_STARTER['euler-katex.css']); }
+      else if (d.act === 'dl-skill') { saveBlob('latex-style.zip', zipBlob(skillFiles())); }
       else if (d.act === 'toggle-min') { toggleMin(); }
       else if (d.act === 'print') { window.print(); }
       else if (d.act === 'reset-checks') { state.done.clear(); persist(); render(); }

@@ -11,19 +11,14 @@ A single-page reference for LaTeX writing rules, with a macro pack and ready-to-
 - **How to use**: the first page for new visitors (quick start, how to read the rules, what each template contains, how to use the rules with an AI assistant, VS Code workflow, keyboard shortcuts).
 - **AI prompt**: a segmented control with rule sets, each with its own copy and download: **Common** (9 lines for any template), **Article**, **Book/Report**, **Beamer → Slidev** (rules for writing Beamer that converts cleanly, plus instructions to convert it to [Slidev](https://sli.dev/) with a minimalist, animated design; buttons download `slidev-starter.zip` and `euler-katex.css`, both generated in the browser), **Full**, and **Macros** (the Macro Pack definitions to declare in the Custom names block, `latex-macros.md`) (every rule, convention, common mistake and the checklist, `latex-rules.md`).
 
-- **Template inside the prompt**: Article and Book/Report append the full template files (engine and language selectable), so the AI copies them instead of guessing.
-- **Copy link for AI**: copies one line pointing an assistant with web access at `ai/<set>.md`. `llms.txt` lists all the files.
+- **latex-style skill**: `Download skill (.zip)` on the AI prompt page builds one package for Claude, Gemini and ChatGPT (also Claude Code and Gemini CLI: unzip into `.claude/skills/` or `.agents/skills/`). The assistant writes only the content; `scripts/new.py` copies the template, so the preamble costs no tokens and cannot drift.
+- **Copy link for AI**: one line pointing an assistant with web access at `ai/<type>-<engine>-<language>.md`, which holds the rules and one template without its comments. `llms.txt` lists all the files.
 
 ## Use
 
 Open `index.html` in a browser (internet needed for the CDN libraries). The site is published with **Cloudflare Pages** at <https://latex-n-stuffs.pages.dev/>.
 
-Cloudflare Pages settings (Settings → Build), set once:
-
-- Build command: `node tools/build-ai.js _site`
-- Build output directory: `_site`
-
-The command copies `index.html` and writes `llms.txt` and `ai/*.md` from its data on every deploy. Those files are not committed.
+`llms.txt`, `ai/*.md` and `skills/latex-style/` are generated from `index.html` and committed, so no build command is needed on Cloudflare. After editing `index.html` run `node tools/build-ai.js` and commit the result (`--check` tells whether they are up to date).
 
 The page itself needs no build step and no `npm install`. Dark is the default theme; the toggle in the top bar switches to light and the choice is remembered.
 
@@ -69,6 +64,7 @@ Everything lives in `index.html`:
 | Template generator | `buildArticle()` (minimal Article, full environment names), `build()`, `thms()`, `body()`, `listcfg()`; extra Article environments come from `genExtra()` in the Macro Pack |
 | Custom templates | `CUSTOM_WS` (the Workspace files), `bookMain()`, `bookSetup()`, `bookEn()` (turns the Vietnamese Book files into the English ones), `bookMainMin()`, `bookSetupMin()`, `CUSTOM_BOOK_MIN` (swapped in by `applyMin()`), `EX_MAIN` / `EX_SETUP` / `EX_HEADER`, `CUSTOM_BOOK`, `CUSTOM_EXAM` |
 | AI Markdown export | `guide()` (Full), `G_BODY` / `G_ART` / `G_BOOK` with `guideCommon()`, `guideArticle()`, `guideBook()` (short sets) |
+| AI files and skill | `aiPages()`, `skillFiles()`, `SKILL_MD`, `SKILL_PY`; written to disk by `tools/build-ai.js` |
 | Colours and spacing | the token block at the top of `<style>` — `:root` for light, `.dark` for dark |
 | Type | `Inter` (UI), `Newsreader` (titles), `JetBrains Mono` (code, IDs) |
 

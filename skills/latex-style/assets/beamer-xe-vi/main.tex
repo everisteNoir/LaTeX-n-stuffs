@@ -1,0 +1,44 @@
+% Biên dịch: xelatex main ×2 (không cần bibtex)
+% SLIDEV: chỉ dùng các cấu trúc của quy tắc SLD-01 đến SLD-16 (xem prompt Beamer → Slidev).
+% topic (SLD-13): algebra | analysis | geometry | probability | number-theory | applied
+%! topic: analysis
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage[vietnamese]{babel}
+
+\usepackage{amsmath,amssymb}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\deftranslation{Theorem}{Định lý}
+\deftranslation{Lemma}{Bổ đề}
+\deftranslation{Corollary}{Hệ quả}
+\deftranslation{Definition}{Định nghĩa}
+\deftranslation{Example}{Ví dụ}
+\deftranslation{Proof}{Chứng minh}
+\newtheorem{proposition}{Mệnh đề}
+\newtheorem{remark}{Nhận xét}
+
+% --- Custom names (add \newcommand lines here only; simple macros only, see SLD-04) ---
+
+\title{Tiêu đề bài trình bày}
+\author{Tác giả}
+\institute{Đơn vị}
+\date{\today}
+
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+\begin{frame}{Nội dung}
+  \tableofcontents
+\end{frame}
+
+\begin{frame}{Tài liệu tham khảo}
+  \begin{itemize}
+    \item Tác giả, \emph{Tên sách}, năm.
+  \end{itemize}
+\end{frame}
+\end{document}

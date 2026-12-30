@@ -1,0 +1,111 @@
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath,amsxtra,amssymb,amsthm} 
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{tikz} 
+\usepackage{multicol} 
+\usepackage{enumitem} 
+\usepackage{mathptmx} 
+\usepackage{fancyhdr}
+\usetikzlibrary{patterns}
+% --- Gói quan trọng nhất cho trắc nghiệm ---
+\usepackage{tasks} 
+
+% Căn lề
+\geometry{top=1.5cm, bottom=1.5cm, left=1.5cm, right=1.5cm}
+
+% Cấu hình hiển thị A. B. C. D.
+\settasks{
+	label=\textbf{\Alph*.}, 
+	label-width=1.5em,
+	item-indent=2em, 
+	column-sep=1em,
+	after-item-skip=0.1em, % Khoảng cách giữa các dòng đáp án (nếu rớt dòng)
+	after-skip=-0.5em,     % QUAN TRỌNG: Kéo phần dưới lên một chút
+	before-skip=0.2em      % Khoảng cách từ câu hỏi xuống đáp án
+}
+% --- TẠO BỘ ĐẾM RIÊNG (FIX LỖI MẤT SỐ CÂU) ---
+\newcounter{socau} % Tạo biến đếm tên là 'socau'
+
+% Lệnh \cau: Tự động tăng số + In đậm "Câu X."
+\newcommand{\cau}[5]{
+	\vspace{0.2cm} % Cách câu trên một chút cho thoáng
+	\stepcounter{socau} % Tăng số thứ tự lên 1
+	\noindent \textbf{Câu \thesocau.} #1 % In ra: Câu 1. [Nội dung]
+	\begin{tasks}(4) % Mặc định 4 cột
+		\task #2
+		\task #3
+		\task #4
+		\task #5
+	\end{tasks}
+}
+
+% Lệnh \cauhai: Dành cho đáp án dài (chia 2 cột)
+\newcommand{\cauh}[5]{
+	\vspace{0.2cm}
+	\stepcounter{socau}
+	\noindent \textbf{Câu \thesocau.} #1
+	\begin{tasks}(2) % Chia 2 cột
+		\task #2
+		\task #3
+		\task #4
+		\task #5
+	\end{tasks}
+}
+\newcommand{\cauhoibenhinh}[6]{
+	\vspace{0.2cm} % Khoảng cách tách biệt với câu trên
+	\noindent
+	\begin{minipage}[t]{0.7\linewidth} % Bên trái chứa CHỮ
+		\vspace{0pt} 
+		% Gọi lại logic của lệnh \cau nhưng viết trực tiếp để tránh lỗi vspace thừa
+		\stepcounter{socau} 
+		\textbf{Câu \thesocau.} #1
+		\begin{tasks}(2) % Tự động chia 2 cột đáp án cho gọn
+			\task #2
+			\task #3
+			\task #4
+			\task #5
+		\end{tasks}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.30\linewidth} % Bên phải chứa HÌNH
+		\vspace{0pt}
+		\centering
+		\includegraphics[width=\linewidth, keepaspectratio]{#6}
+	\end{minipage}
+	\vspace{0.2cm}
+}
+
+
+\newcommand{\phan}[2]{
+	\vspace{0.3cm}
+	\noindent \textbf{#1} #2
+	\vspace{0.2cm}
+}
+
+\usepackage{lastpage} % tổng số trang: \pageref{LastPage}
+
+% --- Đáp án: \dapan{...} chỉ in khi bật \hiendapantrue ---
+\newif\ifhiendapan
+\newcommand{\dapan}[1]{\ifhiendapan\par\vspace{0.6em}\noindent{\bfseries Đáp án: #1}\par\fi}
+
+% Câu đúng/sai: \cauds{đề}{ý a}{ý b}{ý c}{ý d}
+\newcommand{\cauds}[5]{
+	\vspace{0.2cm}
+	\stepcounter{socau}
+	\noindent \textbf{Câu \thesocau.} #1
+	\begin{enumerate}[label=\alph*), leftmargin=2em, nosep]
+		\item #2
+		\item #3
+		\item #4
+		\item #5
+	\end{enumerate}
+}
+
+% Câu trả lời ngắn: \cautln{đề}
+\newcommand{\cautln}[1]{
+	\vspace{0.2cm}
+	\stepcounter{socau}
+	\noindent \textbf{Câu \thesocau.} #1
+	\par\noindent Trả lời: \dotfill\par
+}

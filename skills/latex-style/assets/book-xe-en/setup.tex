@@ -1,0 +1,191 @@
+% ============================================================
+%  setup.tex: configuration for Book/Report (XeLaTeX, English)
+%  Sections: 0 Info  1 Basic packages  2 Colours  3 Figures/tables  4 TikZ
+%       5 Listings  6 Bibliography  7 Hyperref
+%       8 Header/Footer  9 Headings  10 TOC  11 Custom names
+%       12 cleveref (loaded last) + theorem environments
+% ============================================================
+
+% ---------- 0. DOCUMENT INFO (EDIT HERE) ----------
+\newcommand{\DocTitle}{Document title}
+\newcommand{\DocSubtitle}{Subtitle or tagline}
+\newcommand{\DocAuthor}{Author name}
+\newcommand{\DocInstitution}{Institution}
+
+% ---------- 1. BASIC PACKAGES ----------
+\usepackage{fontspec} % XeLaTeX: Unicode fonts
+\usepackage[english]{babel}
+\usepackage{amsmath, amsthm, amssymb, amsfonts, amscd, latexsym, mathtools}
+\usepackage{enumerate, enumitem, etoolbox, titlesec, titletoc, float, indentfirst}
+\usepackage[titletoc]{appendix}
+\usepackage[top=2cm, bottom=2cm, left=2cm, right=1.5cm]{geometry} % margins for a thesis
+\usepackage{silence}
+\WarningFilter{hyperref}{Token not allowed in a PDF string}
+
+% ---------- 2. COLOURS ----------
+\usepackage[dvipsnames]{xcolor}
+\definecolor{customRed}{RGB}{178,34,34}     % main colour: chapters, sections, header
+\definecolor{customGreen}{RGB}{0,102,51}    % citations, date
+\definecolor{customDarkRed}{RGB}{153,0,0}   % URL links
+\colorlet{customOrange}{orange}             % internal links
+
+% ---------- 3. FIGURES, TABLES ----------
+\usepackage{graphicx, wrapfig, multirow, tabularx, fancybox, url}
+\usepackage{caption, subcaption}
+\captionsetup[subfigure]{labelformat=empty}
+\captionsetup[figure]{labelsep=space}
+
+% ---------- 4. TIKZ & DIAGRAMS ----------
+\usepackage{tikz, tkz-tab, tikz-cd, tcolorbox}
+\usetikzlibrary{calc, patterns, shadings, angles, intersections, quotes, arrows.meta, decorations.pathreplacing}
+\usepackage[all]{xy}
+
+% quiver (https://q.uiver.app): commutative diagrams. Authors: varkor, AndréC, Andrew Stacey (v1.6.0)
+\usetikzlibrary{decorations.pathmorphing, spath3}
+\tikzset{curve/.style={settings={#1},to path={(\tikztostart)
+          .. controls ($(\tikztostart)!\pv{pos}!(\tikztotarget)!\pv{height}!270:(\tikztotarget)$)
+          and ($(\tikztostart)!1-\pv{pos}!(\tikztotarget)!\pv{height}!270:(\tikztotarget)$)
+          .. (\tikztotarget)\tikztonodes}},
+  settings/.code={\tikzset{quiver/.cd,#1}
+      \def\pv##1{\pgfkeysvalueof{/tikz/quiver/##1}}},
+  quiver/.cd,pos/.initial=0.35,height/.initial=0}
+\tikzset{between/.style n args={2}{/tikz/execute at end to={
+          \tikzset{spath/split at keep middle={current}{#1}{#2}}
+        }}}
+\tikzset{tail reversed/.code={\pgfsetarrowsstart{tikzcd to}}}
+\tikzset{2tail/.code={\pgfsetarrowsstart{Implies[reversed]}}}
+\tikzset{2tail reversed/.code={\pgfsetarrowsstart{Implies}}}
+\tikzset{no body/.style={/tikz/dash pattern=on 0 off 1mm}}
+
+% ---------- 5. LISTINGS (source code) ----------
+\usepackage{listings}
+\lstset{
+  language=Python,
+  backgroundcolor=\color{gray!10},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{green!60!black},
+  stringstyle=\color{red},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single
+}
+
+% ---------- 6. BIBLIOGRAPHY ----------
+\usepackage[numbers]{natbib}
+\bibliographystyle{ieeetr}
+
+% ---------- 7. HYPERREF ----------
+\usepackage[unicode]{hyperref}
+\hypersetup{
+  unicode    = true,
+  colorlinks = true,
+  linkcolor  = customOrange,
+  citecolor  = customGreen,
+  urlcolor   = customDarkRed,
+  filecolor  = customDarkRed,
+  pdftitle   = {\DocTitle},
+  pdfauthor  = {\DocAuthor}
+}
+
+% ---------- 8. HEADER & FOOTER ----------
+\usepackage{fancyhdr}
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LO]{\color{customRed}\bfseries \DocAuthor}        % left corner, odd pages
+\fancyhead[RE]{\color{customRed}\bfseries \DocInstitution}   % right corner, even pages
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+% Chapter opening pages: page number only
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% ---------- 9. CHAPTER / SECTION HEADINGS ----------
+\providecommand{\chaptertitlename}{}
+\renewcommand{\chaptertitlename}{\fontsize{14pt}{14pt}\selectfont{CHAPTER}}
+\titleformat{\chapter}[display]
+  {\vspace{-2cm}\normalfont\Large\filcenter\bfseries\color{customRed}}
+  {{\chaptertitlename\,}\thechapter}{0pc}{\color{customRed}\MakeUppercase}
+  [\vspace{2mm}{\color{customRed}\titlerule[1pt]}\vspace{4mm}]
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{customRed}}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{customRed!75!black}}{\thesubsection}{1em}{}
+
+% ---------- 10. TABLE OF CONTENTS WITHOUT HEADING ----------
+\makeatletter
+\renewcommand{\tableofcontents}{\@starttoc{toc}}
+\makeatother
+
+% ---------- 11. CUSTOM NAMES ----------
+% --- Custom names (add \newcommand lines here only) ---
+
+% ---------- 12. CLEVEREF (load LAST) + ENVIRONMENTS ----------
+\usepackage[capitalize,nameinlink]{cleveref}
+
+% --- Theorem-like environments (one shared counter) ---
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defi}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{thm}{section}
+\numberwithin{equation}{section}
+
+% --- Reference names ---
+\crefname{thm}{Theorem}{Theorems}\Crefname{thm}{Theorem}{Theorems}
+\crefname{lem}{Lemma}{Lemmas}\Crefname{lem}{Lemma}{Lemmas}
+\crefname{prop}{Proposition}{Propositions}\Crefname{prop}{Proposition}{Propositions}
+\crefname{cor}{Corollary}{Corollaries}\Crefname{cor}{Corollary}{Corollaries}
+\crefname{defi}{Definition}{Definitions}\Crefname{defi}{Definition}{Definitions}
+\crefname{rem}{Remark}{Remarks}\Crefname{rem}{Remark}{Remarks}
+\crefname{ex}{Example}{Examples}\Crefname{ex}{Example}{Examples}
+
+% --- Long names: remove the leading % to type \begin{theorem} ---
+%\newtheorem{theorem}[thm]{Theorem}\crefalias{theorem}{thm}
+%\newtheorem{lemma}[thm]{Lemma}\crefalias{lemma}{lem}
+%\newtheorem{proposition}[thm]{Proposition}\crefalias{proposition}{prop}
+%\newtheorem{corollary}[thm]{Corollary}\crefalias{corollary}{cor}
+%\newtheorem{definition}[thm]{Definition}\crefalias{definition}{defi}
+%\newtheorem{remark}[thm]{Remark}\crefalias{remark}{rem}
+%\newtheorem{example}[thm]{Example}\crefalias{example}{ex}
+
+% --- Extended environments (disabled) ---
+%\newtheorem{claim}[thm]{Claim}\crefname{claim}{Claim}{Claims}\Crefname{claim}{Claim}{Claims}
+%\newtheorem{conj}[thm]{Conjecture}\crefname{conj}{Conjecture}{Conjectures}\Crefname{conj}{Conjecture}{Conjectures}
+%\newtheorem{conjecture}[thm]{Conjecture}\crefalias{conjecture}{conj}
+%\newtheorem{axiom}[thm]{Axiom}\crefname{axiom}{Axiom}{Axioms}\Crefname{axiom}{Axiom}{Axioms}
+%\newtheorem{asm}[thm]{Assumption}\crefname{asm}{Assumption}{Assumptions}\Crefname{asm}{Assumption}{Assumptions}
+%\newtheorem{assumption}[thm]{Assumption}\crefalias{assumption}{asm}
+%\newtheorem{fact}[thm]{Fact}\crefname{fact}{Fact}{Facts}\Crefname{fact}{Fact}{Facts}
+%\newtheorem{nota}[thm]{Notation}\crefname{nota}{Notation}{Notations}\Crefname{nota}{Notation}{Notations}
+%\newtheorem{notation}[thm]{Notation}\crefalias{notation}{nota}
+%\newtheorem{prob}[thm]{Problem}\crefname{prob}{Problem}{Problems}\Crefname{prob}{Problem}{Problems}
+%\newtheorem{problem}[thm]{Problem}\crefalias{problem}{prob}
+%\newtheorem{exer}[thm]{Exercise}\crefname{exer}{Exercise}{Exercises}\Crefname{exer}{Exercise}{Exercises}
+%\newtheorem{exercise}[thm]{Exercise}\crefalias{exercise}{exer}
+%\newtheorem{ques}[thm]{Question}\crefname{ques}{Question}{Questions}\Crefname{ques}{Question}{Questions}
+%\newtheorem{question}[thm]{Question}\crefalias{question}{ques}
+
+% --- Custom environments ---
+\theoremstyle{plain}
+\newtheorem{pty}[thm]{Property}
+\crefname{pty}{Property}{Properties}\Crefname{pty}{Property}{Properties}
+
+% --- Lists: (a) by default, (i) inside theorems ---
+\setlist[enumerate,1]{label=(\alph*)}
+\setlist[enumerate,2]{label=(\roman*)}
+\newcommand{\romanlists}[1]{\AtBeginEnvironment{#1}{\setlist[enumerate,1]{label=(\roman*)}\setlist[enumerate,2]{label=(\alph*)}}}
+\forcsvlist{\romanlists}{thm,lem,prop,cor,defi,rem}
+\romanlists{pty}

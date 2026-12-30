@@ -1,0 +1,101 @@
+% ============================================================
+%  setup.tex (Minimal) — chỉ gói chức năng, không trang trí
+% ============================================================
+
+% ---------- 1. NGÔN NGỮ, TOÁN, BỐ CỤC ----------
+\usepackage{fontspec} % XeLaTeX: font Unicode, đủ dấu tiếng Việt
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath, amsthm, amssymb, mathtools}
+\usepackage{enumitem, etoolbox, float, indentfirst}
+\usepackage[top=2cm, bottom=2cm, left=2cm, right=1.5cm]{geometry}
+
+% ---------- 2. HÌNH ẢNH, BẢNG ----------
+\usepackage{graphicx, caption, subcaption, multirow, tabularx, booktabs}
+
+% ---------- 3. TIKZ ----------
+\usepackage{tikz, tkz-tab, tikz-cd}
+\usetikzlibrary{calc, arrows.meta}
+
+% ---------- 4. LISTINGS ----------
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small, breaklines=true, showstringspaces=false}
+
+% ---------- 5. TÀI LIỆU THAM KHẢO ----------
+\usepackage[numbers]{natbib}
+\bibliographystyle{ieeetr}
+
+% ---------- 6. LIÊN KẾT ----------
+\usepackage[unicode]{hyperref}
+
+% ---------- 7. CUSTOM NAMES ----------
+% --- Custom names (add \newcommand lines here only) ---
+
+% ---------- 8. CLEVEREF (nạp CUỐI CÙNG) + MÔI TRƯỜNG ----------
+\usepackage[capitalize,nameinlink]{cleveref}
+
+% --- Theorem-like environments (one shared counter) ---
+\theoremstyle{plain}
+\newtheorem{thm}{Định lí}
+\newtheorem{lem}[thm]{Bổ đề}
+\newtheorem{prop}[thm]{Mệnh đề}
+\newtheorem{cor}[thm]{Hệ quả}
+\theoremstyle{definition}
+\newtheorem{defi}[thm]{Định nghĩa}
+\newtheorem{ex}[thm]{Ví dụ}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Nhận xét}
+\numberwithin{thm}{section}
+\numberwithin{equation}{section}
+
+% --- Reference names ---
+\crefname{thm}{Định lí}{Định lí}\Crefname{thm}{Định lí}{Định lí}
+\crefname{lem}{Bổ đề}{Bổ đề}\Crefname{lem}{Bổ đề}{Bổ đề}
+\crefname{prop}{Mệnh đề}{Mệnh đề}\Crefname{prop}{Mệnh đề}{Mệnh đề}
+\crefname{cor}{Hệ quả}{Hệ quả}\Crefname{cor}{Hệ quả}{Hệ quả}
+\crefname{defi}{Định nghĩa}{Định nghĩa}\Crefname{defi}{Định nghĩa}{Định nghĩa}
+\crefname{rem}{Nhận xét}{Nhận xét}\Crefname{rem}{Nhận xét}{Nhận xét}
+\crefname{ex}{Ví dụ}{Ví dụ}\Crefname{ex}{Ví dụ}{Ví dụ}
+\crefname{section}{Mục}{Mục}\Crefname{section}{Mục}{Mục}
+\crefname{subsection}{Mục}{Mục}\Crefname{subsection}{Mục}{Mục}
+\crefname{chapter}{Chương}{Chương}\Crefname{chapter}{Chương}{Chương}
+\crefname{equation}{Công thức}{Công thức}\Crefname{equation}{Công thức}{Công thức}
+\crefname{figure}{Hình}{Hình}\Crefname{figure}{Hình}{Hình}
+\crefname{table}{Bảng}{Bảng}\Crefname{table}{Bảng}{Bảng}
+
+% --- Tên đầy đủ: bỏ % ở đầu dòng nếu muốn gõ \begin{theorem} ---
+%\newtheorem{theorem}[thm]{Định lí}\crefalias{theorem}{thm}
+%\newtheorem{lemma}[thm]{Bổ đề}\crefalias{lemma}{lem}
+%\newtheorem{proposition}[thm]{Mệnh đề}\crefalias{proposition}{prop}
+%\newtheorem{corollary}[thm]{Hệ quả}\crefalias{corollary}{cor}
+%\newtheorem{definition}[thm]{Định nghĩa}\crefalias{definition}{defi}
+%\newtheorem{remark}[thm]{Nhận xét}\crefalias{remark}{rem}
+%\newtheorem{example}[thm]{Ví dụ}\crefalias{example}{ex}
+
+% --- Môi trường mở rộng (đang tắt) ---
+%\newtheorem{claim}[thm]{Khẳng định}\crefname{claim}{Khẳng định}{Khẳng định}\Crefname{claim}{Khẳng định}{Khẳng định}
+%\newtheorem{conj}[thm]{Giả thuyết}\crefname{conj}{Giả thuyết}{Giả thuyết}\Crefname{conj}{Giả thuyết}{Giả thuyết}
+%\newtheorem{conjecture}[thm]{Giả thuyết}\crefalias{conjecture}{conj}
+%\newtheorem{axiom}[thm]{Tiên đề}\crefname{axiom}{Tiên đề}{Tiên đề}\Crefname{axiom}{Tiên đề}{Tiên đề}
+%\newtheorem{asm}[thm]{Giả thiết}\crefname{asm}{Giả thiết}{Giả thiết}\Crefname{asm}{Giả thiết}{Giả thiết}
+%\newtheorem{assumption}[thm]{Giả thiết}\crefalias{assumption}{asm}
+%\newtheorem{fact}[thm]{Sự kiện}\crefname{fact}{Sự kiện}{Sự kiện}\Crefname{fact}{Sự kiện}{Sự kiện}
+%\newtheorem{nota}[thm]{Ký hiệu}\crefname{nota}{Ký hiệu}{Ký hiệu}\Crefname{nota}{Ký hiệu}{Ký hiệu}
+%\newtheorem{notation}[thm]{Ký hiệu}\crefalias{notation}{nota}
+%\newtheorem{prob}[thm]{Bài toán}\crefname{prob}{Bài toán}{Bài toán}\Crefname{prob}{Bài toán}{Bài toán}
+%\newtheorem{problem}[thm]{Bài toán}\crefalias{problem}{prob}
+%\newtheorem{exer}[thm]{Bài tập}\crefname{exer}{Bài tập}{Bài tập}\Crefname{exer}{Bài tập}{Bài tập}
+%\newtheorem{exercise}[thm]{Bài tập}\crefalias{exercise}{exer}
+%\newtheorem{ques}[thm]{Câu hỏi}\crefname{ques}{Câu hỏi}{Câu hỏi}\Crefname{ques}{Câu hỏi}{Câu hỏi}
+%\newtheorem{question}[thm]{Câu hỏi}\crefalias{question}{ques}
+
+% --- Môi trường riêng ---
+\theoremstyle{plain}
+\newtheorem{pty}[thm]{Tính chất}
+\crefname{pty}{Tính chất}{Tính chất}\Crefname{pty}{Tính chất}{Tính chất}
+
+% --- Danh sách: (a) mặc định, (i) trong định lý ---
+\setlist[enumerate,1]{label=(\alph*)}
+\setlist[enumerate,2]{label=(\roman*)}
+\newcommand{\romanlists}[1]{\AtBeginEnvironment{#1}{\setlist[enumerate,1]{label=(\roman*)}\setlist[enumerate,2]{label=(\alph*)}}}
+\forcsvlist{\romanlists}{thm,lem,prop,cor,defi,rem}
+\romanlists{pty}

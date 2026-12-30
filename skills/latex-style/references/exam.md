@@ -1,0 +1,11 @@
+# Vietnamese exam
+- Put the three files in one folder: Template_De_Kiem_Tra.tex (main file), Setup_DeKiemTra.tex (packages and question commands) and Header1st.tex (exam header and footer).
+- Compile Template_De_Kiem_Tra.tex with pdfLaTeX. It uses vietnam and mathptmx; no bibliography is needed.
+- Edit the \newcommand block at the top of Template_De_Kiem_Tra.tex (school, exam name, school year, subject, class, duration, exam code). Header1st.tex reads those values; the page total is counted automatically, so compile twice.
+- Part heading: \phan{PHẦN I.}{instruction}.
+- Multiple choice with four answers in one row: \cau{question}{A}{B}{C}{D}. Long answers, two per row: \cauh{question}{A}{B}{C}{D}. With a figure on the right (30% width): \cauhoibenhinh{question}{A}{B}{C}{D}{figure.png}.
+- True/false question: \cauds{question}{a}{b}{c}{d}. Short answer: \cautln{question}.
+- Answers: write \dapan{B} after a question. They are printed only when \hiendapantrue is on (teacher copy).
+- Every argument must be wrapped in braces, and the figure file must sit in the same folder as the main file.
+- Question numbers come from the counter socau and keep running through the file. Use \setcounter{socau}{0} to restart (for example for a second exam code).
+- Exam files do not follow the label and cleveref rules of the style guide; those apply to Article, Book/Report, Beamer and Homework.

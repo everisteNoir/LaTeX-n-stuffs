@@ -1,0 +1,98 @@
+% Biên dịch: pdflatex main → bibtex main → pdflatex ×2
+% BẮT BUỘC tạo refs.bib cùng thư mục với main.tex
+% QUY TẮC: một đoạn = một dòng; đoạn mới = Enter hai lần (hạn chế). $$ riêng dòng; proof sát phát biểu; các khối cách nhau một dòng trống; có đếm số thì dùng enumerate.
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx}
+\usepackage{amsthm,enumitem,etoolbox}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref} % nạp CUỐI CÙNG
+
+% --- Theorem-like environments (one shared counter) ---
+\theoremstyle{plain}
+\newtheorem{thm}{Định lý}
+\newtheorem{lem}[thm]{Bổ đề}
+\newtheorem{prop}[thm]{Mệnh đề}
+\newtheorem{cor}[thm]{Hệ quả}
+\theoremstyle{definition}
+\newtheorem{defi}[thm]{Định nghĩa}
+\newtheorem{ex}[thm]{Ví dụ}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Nhận xét}
+\numberwithin{thm}{section}
+\numberwithin{equation}{section}
+
+% --- Reference names ---
+\crefname{thm}{Định lý}{Định lý}\Crefname{thm}{Định lý}{Định lý}
+\crefname{lem}{Bổ đề}{Bổ đề}\Crefname{lem}{Bổ đề}{Bổ đề}
+\crefname{prop}{Mệnh đề}{Mệnh đề}\Crefname{prop}{Mệnh đề}{Mệnh đề}
+\crefname{cor}{Hệ quả}{Hệ quả}\Crefname{cor}{Hệ quả}{Hệ quả}
+\crefname{defi}{Định nghĩa}{Định nghĩa}\Crefname{defi}{Định nghĩa}{Định nghĩa}
+\crefname{rem}{Nhận xét}{Nhận xét}\Crefname{rem}{Nhận xét}{Nhận xét}
+\crefname{ex}{Ví dụ}{Ví dụ}\Crefname{ex}{Ví dụ}{Ví dụ}
+\crefname{section}{Mục}{Mục}\Crefname{section}{Mục}{Mục}
+\crefname{subsection}{Mục}{Mục}\Crefname{subsection}{Mục}{Mục}
+\crefname{chapter}{Chương}{Chương}\Crefname{chapter}{Chương}{Chương}
+\crefname{equation}{Công thức}{Công thức}\Crefname{equation}{Công thức}{Công thức}
+\crefname{figure}{Hình}{Hình}\Crefname{figure}{Hình}{Hình}
+\crefname{table}{Bảng}{Bảng}\Crefname{table}{Bảng}{Bảng}
+
+% --- Tên đầy đủ: bỏ % ở đầu dòng nếu muốn gõ \begin{theorem} ---
+%\newtheorem{theorem}[thm]{Định lý}\crefalias{theorem}{thm}
+%\newtheorem{lemma}[thm]{Bổ đề}\crefalias{lemma}{lem}
+%\newtheorem{proposition}[thm]{Mệnh đề}\crefalias{proposition}{prop}
+%\newtheorem{corollary}[thm]{Hệ quả}\crefalias{corollary}{cor}
+%\newtheorem{definition}[thm]{Định nghĩa}\crefalias{definition}{defi}
+%\newtheorem{remark}[thm]{Nhận xét}\crefalias{remark}{rem}
+%\newtheorem{example}[thm]{Ví dụ}\crefalias{example}{ex}
+
+% --- Môi trường mở rộng (đang tắt) ---
+%\newtheorem{claim}[thm]{Khẳng định}\crefname{claim}{Khẳng định}{Khẳng định}\Crefname{claim}{Khẳng định}{Khẳng định}
+%\newtheorem{conj}[thm]{Giả thuyết}\crefname{conj}{Giả thuyết}{Giả thuyết}\Crefname{conj}{Giả thuyết}{Giả thuyết}
+%\newtheorem{conjecture}[thm]{Giả thuyết}\crefalias{conjecture}{conj}
+%\newtheorem{axiom}[thm]{Tiên đề}\crefname{axiom}{Tiên đề}{Tiên đề}\Crefname{axiom}{Tiên đề}{Tiên đề}
+%\newtheorem{asm}[thm]{Giả thiết}\crefname{asm}{Giả thiết}{Giả thiết}\Crefname{asm}{Giả thiết}{Giả thiết}
+%\newtheorem{assumption}[thm]{Giả thiết}\crefalias{assumption}{asm}
+%\newtheorem{fact}[thm]{Sự kiện}\crefname{fact}{Sự kiện}{Sự kiện}\Crefname{fact}{Sự kiện}{Sự kiện}
+%\newtheorem{nota}[thm]{Ký hiệu}\crefname{nota}{Ký hiệu}{Ký hiệu}\Crefname{nota}{Ký hiệu}{Ký hiệu}
+%\newtheorem{notation}[thm]{Ký hiệu}\crefalias{notation}{nota}
+%\newtheorem{prob}[thm]{Bài toán}\crefname{prob}{Bài toán}{Bài toán}\Crefname{prob}{Bài toán}{Bài toán}
+%\newtheorem{problem}[thm]{Bài toán}\crefalias{problem}{prob}
+%\newtheorem{exer}[thm]{Bài tập}\crefname{exer}{Bài tập}{Bài tập}\Crefname{exer}{Bài tập}{Bài tập}
+%\newtheorem{exercise}[thm]{Bài tập}\crefalias{exercise}{exer}
+%\newtheorem{ques}[thm]{Câu hỏi}\crefname{ques}{Câu hỏi}{Câu hỏi}\Crefname{ques}{Câu hỏi}{Câu hỏi}
+%\newtheorem{question}[thm]{Câu hỏi}\crefalias{question}{ques}
+
+% --- Danh sách: (a) mặc định, (i) trong định lý ---
+\setlist[enumerate,1]{label=(\alph*)}
+\setlist[enumerate,2]{label=(\roman*)}
+\newcommand{\romanlists}[1]{\AtBeginEnvironment{#1}{\setlist[enumerate,1]{label=(\roman*)}\setlist[enumerate,2]{label=(\alph*)}}}
+\forcsvlist{\romanlists}{thm,lem,prop,cor,defi,rem}
+
+% --- Custom names (add \newcommand lines here only) ---
+
+\title{Tiêu đề}
+\author{Tác giả}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter{}
+% Ví dụ (bỏ % để dùng):
+%\section{Mục}\label{sec1.1}
+%\begin{thm}\label{thm_C1:1.1}
+%  $x^2\ge 0$.
+%\end{thm}
+%Theo \cref{thm_C1:1.1}.
+
+%% refs.bib BẮT BUỘC có trong cùng thư mục. Trích dẫn bằng \cite{key}.
+\bibliographystyle{ieeetr}
+\bibliography{refs}
+\end{document}

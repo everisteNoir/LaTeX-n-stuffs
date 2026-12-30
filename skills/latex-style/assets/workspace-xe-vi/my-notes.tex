@@ -1,0 +1,34 @@
+% !TEX program = xelatex
+% !TEX bibProgram = bibtex
+% Gốc của một tài liệu: đặt tên file này = tên PDF; thư mục chứa nội dung cùng tên (my-notes/).
+\documentclass[12pt,a4paper,notitlepage,openany]{book}
+
+% --- Document info (edit here) ---
+\newcommand{\DocTitle}{Tiêu đề tài liệu}
+\newcommand{\DocSubtitle}{Phụ đề (để trống nếu không cần)}
+\newcommand{\DocAuthor}{Tên tác giả}
+\newcommand{\DocInstitution}{Đơn vị}
+
+\input{shared/preamble}
+
+% --- Màu riêng của tài liệu ---
+\definecolor{docMain}{RGB}{178,34,34}
+
+% --- Font tùy chọn (XeLaTeX): bỏ dấu % ở đầu dòng để dùng (cần Mali, Euler Math) ---
+%\input{shared/fonts}
+
+% --- Custom names (add \newcommand lines here only) ---
+
+\begin{document}
+\DocTitlePage
+\tableofcontents
+
+% Tạo my-notes/chapter2.tex, ... rồi thêm \input tương ứng
+\input{my-notes/chapter1}
+%\input{my-notes/chapter2}
+
+% Tài liệu tham khảo (cần my-notes/refs.bib)
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\nocite{*}
+\bibliography{my-notes/refs}
+\end{document}
