@@ -1,0 +1,40 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,enumitem,etoolbox}
+\usepackage{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref} % last
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{theorem}{section}
+\numberwithin{equation}{section}
+
+\setlist[enumerate,1]{label=(\alph*)}
+\setlist[enumerate,2]{label=(\roman*)}
+\newcommand{\romanlists}[1]{\AtBeginEnvironment{#1}{\setlist[enumerate,1]{label=(\roman*)}\setlist[enumerate,2]{label=(\alph*)}}}
+\forcsvlist{\romanlists}{theorem,lemma,proposition,corollary,definition,remark}
+
+% --- Custom names (add \newcommand lines here only) ---
+
+\title{Title}
+\author{Author}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+%\begin{thebibliography}{99}
+%  \bibitem{smith2020}
+%    J. Smith and A. Nguyen, \textquotedblleft An example article,\textquotedblright\ \emph{Journal of Examples}, vol.~1, no.~2, pp.~1--10, 2020.
+%\end{thebibliography}
+\end{document}

@@ -1,0 +1,114 @@
+% Biên dịch: xelatex main ×2 (không cần bibtex, tài liệu tham khảo nằm trong file)
+% QUY TẮC: một đoạn = một dòng; đoạn mới = Enter hai lần (hạn chế). $$ riêng dòng; proof sát phát biểu; các khối cách nhau một dòng trống; có đếm số thì dùng enumerate.
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage[vietnamese]{babel}
+
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx}
+\usepackage{amsthm,enumitem,etoolbox}
+\usepackage{environ}
+\usepackage{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref} % nạp CUỐI CÙNG
+
+% --- Theorem-like environments (one shared counter) ---
+\newtheorem{prob}{Bài}
+\theoremstyle{plain}
+\newtheorem{thm}{Định lý}[prob]
+\newtheorem{lem}[thm]{Bổ đề}
+\newtheorem{prop}[thm]{Mệnh đề}
+\newtheorem{cor}[thm]{Hệ quả}
+\theoremstyle{definition}
+\newtheorem{defi}[thm]{Định nghĩa}
+\newtheorem{ex}[thm]{Ví dụ}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Nhận xét}
+\numberwithin{equation}{prob}
+
+% --- Reference names ---
+\crefname{thm}{Định lý}{Định lý}\Crefname{thm}{Định lý}{Định lý}
+\crefname{lem}{Bổ đề}{Bổ đề}\Crefname{lem}{Bổ đề}{Bổ đề}
+\crefname{prop}{Mệnh đề}{Mệnh đề}\Crefname{prop}{Mệnh đề}{Mệnh đề}
+\crefname{cor}{Hệ quả}{Hệ quả}\Crefname{cor}{Hệ quả}{Hệ quả}
+\crefname{defi}{Định nghĩa}{Định nghĩa}\Crefname{defi}{Định nghĩa}{Định nghĩa}
+\crefname{rem}{Nhận xét}{Nhận xét}\Crefname{rem}{Nhận xét}{Nhận xét}
+\crefname{ex}{Ví dụ}{Ví dụ}\Crefname{ex}{Ví dụ}{Ví dụ}
+\crefname{prob}{Bài}{Bài}\Crefname{prob}{Bài}{Bài}
+\crefname{section}{Mục}{Mục}\Crefname{section}{Mục}{Mục}
+\crefname{subsection}{Mục}{Mục}\Crefname{subsection}{Mục}{Mục}
+\crefname{chapter}{Chương}{Chương}\Crefname{chapter}{Chương}{Chương}
+\crefname{equation}{Công thức}{Công thức}\Crefname{equation}{Công thức}{Công thức}
+\crefname{figure}{Hình}{Hình}\Crefname{figure}{Hình}{Hình}
+\crefname{table}{Bảng}{Bảng}\Crefname{table}{Bảng}{Bảng}
+
+% --- Tên đầy đủ: bỏ % ở đầu dòng nếu muốn gõ \begin{theorem} ---
+%\newtheorem{theorem}[thm]{Định lý}\crefalias{theorem}{thm}
+%\newtheorem{lemma}[thm]{Bổ đề}\crefalias{lemma}{lem}
+%\newtheorem{proposition}[thm]{Mệnh đề}\crefalias{proposition}{prop}
+%\newtheorem{corollary}[thm]{Hệ quả}\crefalias{corollary}{cor}
+%\newtheorem{definition}[thm]{Định nghĩa}\crefalias{definition}{defi}
+%\newtheorem{remark}[thm]{Nhận xét}\crefalias{remark}{rem}
+%\newtheorem{example}[thm]{Ví dụ}\crefalias{example}{ex}
+
+% --- Môi trường mở rộng (đang tắt) ---
+%\newtheorem{claim}[thm]{Khẳng định}\crefname{claim}{Khẳng định}{Khẳng định}\Crefname{claim}{Khẳng định}{Khẳng định}
+%\newtheorem{conj}[thm]{Giả thuyết}\crefname{conj}{Giả thuyết}{Giả thuyết}\Crefname{conj}{Giả thuyết}{Giả thuyết}
+%\newtheorem{conjecture}[thm]{Giả thuyết}\crefalias{conjecture}{conj}
+%\newtheorem{axiom}[thm]{Tiên đề}\crefname{axiom}{Tiên đề}{Tiên đề}\Crefname{axiom}{Tiên đề}{Tiên đề}
+%\newtheorem{asm}[thm]{Giả thiết}\crefname{asm}{Giả thiết}{Giả thiết}\Crefname{asm}{Giả thiết}{Giả thiết}
+%\newtheorem{assumption}[thm]{Giả thiết}\crefalias{assumption}{asm}
+%\newtheorem{fact}[thm]{Sự kiện}\crefname{fact}{Sự kiện}{Sự kiện}\Crefname{fact}{Sự kiện}{Sự kiện}
+%\newtheorem{nota}[thm]{Ký hiệu}\crefname{nota}{Ký hiệu}{Ký hiệu}\Crefname{nota}{Ký hiệu}{Ký hiệu}
+%\newtheorem{notation}[thm]{Ký hiệu}\crefalias{notation}{nota}
+%\newtheorem{exer}[thm]{Bài tập}\crefname{exer}{Bài tập}{Bài tập}\Crefname{exer}{Bài tập}{Bài tập}
+%\newtheorem{exercise}[thm]{Bài tập}\crefalias{exercise}{exer}
+%\newtheorem{ques}[thm]{Câu hỏi}\crefname{ques}{Câu hỏi}{Câu hỏi}\Crefname{ques}{Câu hỏi}{Câu hỏi}
+%\newtheorem{question}[thm]{Câu hỏi}\crefalias{question}{ques}
+
+% --- Danh sách: (a) mặc định, (i) trong định lý ---
+\setlist[enumerate,1]{label=(\alph*)}
+\setlist[enumerate,2]{label=(\roman*)}
+\newcommand{\romanlists}[1]{\AtBeginEnvironment{#1}{\setlist[enumerate,1]{label=(\roman*)}\setlist[enumerate,2]{label=(\alph*)}}}
+\forcsvlist{\romanlists}{thm,lem,prop,cor,defi,rem}
+
+\newif\ifsolutions\solutionstrue % đổi thành \solutionsfalse để ẩn lời giải
+\NewEnviron{sol}{\ifsolutions\par\noindent\textit{Lời giải.}\ \BODY\par\fi}
+
+% --- Custom names (add \newcommand lines here only) ---
+
+% Thông tin sinh viên
+\newcommand{\StudentName}{Họ và tên}
+\newcommand{\StudentID}{MSSV}
+\newcommand{\Course}{Tên môn học}
+\newcommand{\Week}{1}
+
+\title{\Course\\ \large Bài tập tuần \Week}
+\author{\StudentName\ (\StudentID)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{prob}
+\end{prob}
+\begin{sol}
+\end{sol}
+
+% Ví dụ (bỏ % để dùng):
+%\begin{prob}\label{prob_hw:2}
+%  Chứng minh rằng $x^2\ge 0$ với mọi $x\in\mathbb{R}$.
+%\end{prob}
+%\begin{sol}
+%  \begin{lem}\label{lem_prob2:1}
+%    $\lvert x\rvert^2=x^2$.
+%  \end{lem}
+%  Theo \cref{lem_prob2:1}.
+%\end{sol}
+
+%% Tài liệu tham khảo nằm ngay trong file này, không cần refs.bib. Bỏ % khi có tài liệu. Trích dẫn bằng \cite{key}.
+%\begin{thebibliography}{99}
+%  \bibitem{smith2020}
+%    J. Smith and A. Nguyen, \textquotedblleft An example article,\textquotedblright\ \emph{Journal of Examples}, vol.~1, no.~2, pp.~1--10, 2020.
+%\end{thebibliography}
+\end{document}

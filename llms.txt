@@ -1,0 +1,28 @@
+# LaTeX Style Guide
+
+> Rules and ready-to-compile templates. AI assistants: open the ONE file that matches the document type, engine and language, follow it, and return complete files.
+
+## Files
+- [Rules for any LaTeX document](https://latex-n-stuffs.pages.dev/ai/common.md)
+- [Every rule, convention and the checklist](https://latex-n-stuffs.pages.dev/ai/full.md)
+- [Macro definitions](https://latex-n-stuffs.pages.dev/ai/macros.md)
+- [Beamer to Slidev](https://latex-n-stuffs.pages.dev/ai/slidev.md)
+- [Article · pdfLaTeX · VI](https://latex-n-stuffs.pages.dev/ai/article-pdf-vi.md)
+- [Article · pdfLaTeX · EN](https://latex-n-stuffs.pages.dev/ai/article-pdf-en.md)
+- [Article · XeLaTeX · VI](https://latex-n-stuffs.pages.dev/ai/article-xe-vi.md)
+- [Article · XeLaTeX · EN](https://latex-n-stuffs.pages.dev/ai/article-xe-en.md)
+- [Book/Report · pdfLaTeX · VI](https://latex-n-stuffs.pages.dev/ai/book-pdf-vi.md)
+- [Book/Report · pdfLaTeX · EN](https://latex-n-stuffs.pages.dev/ai/book-pdf-en.md)
+- [Beamer · pdfLaTeX · VI](https://latex-n-stuffs.pages.dev/ai/beamer-pdf-vi.md)
+- [Beamer · pdfLaTeX · EN](https://latex-n-stuffs.pages.dev/ai/beamer-pdf-en.md)
+- [Beamer · XeLaTeX · VI](https://latex-n-stuffs.pages.dev/ai/beamer-xe-vi.md)
+- [Beamer · XeLaTeX · EN](https://latex-n-stuffs.pages.dev/ai/beamer-xe-en.md)
+- [Homework · pdfLaTeX · VI](https://latex-n-stuffs.pages.dev/ai/homework-pdf-vi.md)
+- [Homework · pdfLaTeX · EN](https://latex-n-stuffs.pages.dev/ai/homework-pdf-en.md)
+- [Homework · XeLaTeX · VI](https://latex-n-stuffs.pages.dev/ai/homework-xe-vi.md)
+- [Homework · XeLaTeX · EN](https://latex-n-stuffs.pages.dev/ai/homework-xe-en.md)
+- [Exam (Đề kiểm tra) · pdfLaTeX · VI](https://latex-n-stuffs.pages.dev/ai/exam-pdf-vi.md)
+- [Book/Report · XeLaTeX · VI](https://latex-n-stuffs.pages.dev/ai/book-xe-vi.md)
+- [Book/Report · XeLaTeX · EN](https://latex-n-stuffs.pages.dev/ai/book-xe-en.md)
+- [Book/Report · XeLaTeX · VI · Minimal](https://latex-n-stuffs.pages.dev/ai/book-xe-vi-min.md)
+- [Book/Report · XeLaTeX · EN · Minimal](https://latex-n-stuffs.pages.dev/ai/book-xe-en-min.md)

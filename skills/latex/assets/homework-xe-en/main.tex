@@ -1,0 +1,108 @@
+% Compile: xelatex main ×2 (no bibtex needed, the bibliography is inside the file)
+% STYLE: one paragraph = one line; new paragraph = two Enters (sparingly). $$ on its own lines; proof right after its statement; one blank line between blocks; numbered things use enumerate.
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage[english]{babel}
+
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx}
+\usepackage{amsthm,enumitem,etoolbox}
+\usepackage{environ}
+\usepackage{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref} % load LAST
+
+% --- Theorem-like environments (one shared counter) ---
+\newtheorem{prob}{Problem}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[prob]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defi}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{prob}
+
+% --- Reference names ---
+\crefname{thm}{Theorem}{Theorems}\Crefname{thm}{Theorem}{Theorems}
+\crefname{lem}{Lemma}{Lemmas}\Crefname{lem}{Lemma}{Lemmas}
+\crefname{prop}{Proposition}{Propositions}\Crefname{prop}{Proposition}{Propositions}
+\crefname{cor}{Corollary}{Corollaries}\Crefname{cor}{Corollary}{Corollaries}
+\crefname{defi}{Definition}{Definitions}\Crefname{defi}{Definition}{Definitions}
+\crefname{rem}{Remark}{Remarks}\Crefname{rem}{Remark}{Remarks}
+\crefname{ex}{Example}{Examples}\Crefname{ex}{Example}{Examples}
+\crefname{prob}{Problem}{Problems}\Crefname{prob}{Problem}{Problems}
+
+% --- Long names: remove the leading % to type \begin{theorem} ---
+%\newtheorem{theorem}[thm]{Theorem}\crefalias{theorem}{thm}
+%\newtheorem{lemma}[thm]{Lemma}\crefalias{lemma}{lem}
+%\newtheorem{proposition}[thm]{Proposition}\crefalias{proposition}{prop}
+%\newtheorem{corollary}[thm]{Corollary}\crefalias{corollary}{cor}
+%\newtheorem{definition}[thm]{Definition}\crefalias{definition}{defi}
+%\newtheorem{remark}[thm]{Remark}\crefalias{remark}{rem}
+%\newtheorem{example}[thm]{Example}\crefalias{example}{ex}
+
+% --- Extended environments (disabled) ---
+%\newtheorem{claim}[thm]{Claim}\crefname{claim}{Claim}{Claims}\Crefname{claim}{Claim}{Claims}
+%\newtheorem{conj}[thm]{Conjecture}\crefname{conj}{Conjecture}{Conjectures}\Crefname{conj}{Conjecture}{Conjectures}
+%\newtheorem{conjecture}[thm]{Conjecture}\crefalias{conjecture}{conj}
+%\newtheorem{axiom}[thm]{Axiom}\crefname{axiom}{Axiom}{Axioms}\Crefname{axiom}{Axiom}{Axioms}
+%\newtheorem{asm}[thm]{Assumption}\crefname{asm}{Assumption}{Assumptions}\Crefname{asm}{Assumption}{Assumptions}
+%\newtheorem{assumption}[thm]{Assumption}\crefalias{assumption}{asm}
+%\newtheorem{fact}[thm]{Fact}\crefname{fact}{Fact}{Facts}\Crefname{fact}{Fact}{Facts}
+%\newtheorem{nota}[thm]{Notation}\crefname{nota}{Notation}{Notations}\Crefname{nota}{Notation}{Notations}
+%\newtheorem{notation}[thm]{Notation}\crefalias{notation}{nota}
+%\newtheorem{exer}[thm]{Exercise}\crefname{exer}{Exercise}{Exercises}\Crefname{exer}{Exercise}{Exercises}
+%\newtheorem{exercise}[thm]{Exercise}\crefalias{exercise}{exer}
+%\newtheorem{ques}[thm]{Question}\crefname{ques}{Question}{Questions}\Crefname{ques}{Question}{Questions}
+%\newtheorem{question}[thm]{Question}\crefalias{question}{ques}
+
+% --- Lists: (a) by default, (i) inside theorems ---
+\setlist[enumerate,1]{label=(\alph*)}
+\setlist[enumerate,2]{label=(\roman*)}
+\newcommand{\romanlists}[1]{\AtBeginEnvironment{#1}{\setlist[enumerate,1]{label=(\roman*)}\setlist[enumerate,2]{label=(\alph*)}}}
+\forcsvlist{\romanlists}{thm,lem,prop,cor,defi,rem}
+
+\newif\ifsolutions\solutionstrue % use \solutionsfalse to hide solutions
+\NewEnviron{sol}{\ifsolutions\par\noindent\textit{Solution.}\ \BODY\par\fi}
+
+% --- Custom names (add \newcommand lines here only) ---
+
+% Student info
+\newcommand{\StudentName}{Full name}
+\newcommand{\StudentID}{Student ID}
+\newcommand{\Course}{Course name}
+\newcommand{\Week}{1}
+
+\title{\Course\\ \large Homework, week \Week}
+\author{\StudentName\ (\StudentID)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{prob}
+\end{prob}
+\begin{sol}
+\end{sol}
+
+% Example (remove % to use):
+%\begin{prob}\label{prob_hw:2}
+%  Prove that $x^2\ge 0$ for every $x\in\mathbb{R}$.
+%\end{prob}
+%\begin{sol}
+%  \begin{lem}\label{lem_prob2:1}
+%    $\lvert x\rvert^2=x^2$.
+%  \end{lem}
+%  By \cref{lem_prob2:1}.
+%\end{sol}
+
+%% The bibliography lives in this file; no refs.bib needed. Remove the % when you have sources. Cite with \cite{key}.
+%\begin{thebibliography}{99}
+%  \bibitem{smith2020}
+%    J. Smith and A. Nguyen, \textquotedblleft An example article,\textquotedblright\ \emph{Journal of Examples}, vol.~1, no.~2, pp.~1--10, 2020.
+%\end{thebibliography}
+\end{document}

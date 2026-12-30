@@ -1,0 +1,19 @@
+% shared/macros.tex: mọi macro dùng chung cho các tài liệu
+
+% --- Trang tiêu đề (dùng \DocTitle, \DocSubtitle, \DocAuthor, \DocInstitution) ---
+\newcommand{\DocTitlePage}{%
+  \thispagestyle{empty}
+  \begin{center}
+    {\Huge \bfseries \color{docMain} \DocTitle \par}
+    \ifdefempty{\DocSubtitle}{}{{\large \color{docMain} \textit{\DocSubtitle} \par}}
+    \vspace{3mm}
+    {\color{docMain!60}\rule{0.55\textwidth}{0.8pt}\par}
+    \vspace{3mm}
+    {\large \bfseries \color{docMain!75!black} \DocAuthor\ifdefempty{\DocInstitution}{}{, \DocInstitution} \par}
+    \vspace{1.5mm}
+    {\large \color{docAccent} \today \par}
+  \end{center}
+  \vspace{1.5cm}% khoảng cách từ tiêu đề xuống mục lục
+}
+
+% --- Custom names (add \newcommand lines here only) ---

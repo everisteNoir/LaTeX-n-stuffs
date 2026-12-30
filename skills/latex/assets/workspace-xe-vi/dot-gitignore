@@ -1,0 +1,29 @@
+# Build output
+build/
+
+# LaTeX junk
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.synctex.gz
+*.synctex(busy)
+*.xdv
+
+# OS / editor (keep .vscode/settings.json)
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json

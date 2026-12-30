@@ -1,0 +1,34 @@
+% !TEX program = xelatex
+% !TEX bibProgram = bibtex
+% Files: main.tex, setup.tex, refs.bib (REQUIRED), chapter1.tex, chapter2.tex, ...
+% STYLE: one paragraph = one line; new paragraph = two Enters (sparingly). $$ on its own lines; proof right after its statement; one blank line between blocks; numbered things use enumerate.
+\documentclass[12pt,a4paper,notitlepage,openany]{book}
+\input{setup}
+
+% --- Optional font (XeLaTeX): remove the % at the start of the lines below to use it ---
+%\usepackage{fontspec}
+%\setmainfont{Mali}
+%\usepackage{unicode-math}
+%\setmathfont{Euler Math}
+%\setmathfont[range={cal,bfcal}, Scale=MatchUppercase]{TeX Gyre Pagella Math}
+%\setmathfont[range=up/{latin,Latin}]{Euler Math}
+%\setoperatorfont\symup
+
+\title{Document title}
+\author{Author name}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+% Create chapter1.tex, chapter2.tex, ... then remove the % at the start of the matching line
+\input{chapter1}
+%\input{chapter2}
+%\input{chapter3}
+
+% Bibliography (needs refs.bib in the same folder)
+\addcontentsline{toc}{chapter}{References}
+\nocite{*}
+\bibliography{refs}
+\end{document}

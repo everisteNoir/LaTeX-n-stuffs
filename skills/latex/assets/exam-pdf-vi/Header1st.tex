@@ -1,0 +1,33 @@
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{Trang \thepage/\pageref{LastPage} - Mã đề \MaDe{}} % Chân trang: số trang và mã đề
+\renewcommand{\headrulewidth}{0pt}
+
+% --- HEADER ---
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+	\centering
+	\textbf{\CoQuan{}}\\
+	\textbf{\DiaPhuong{}}\\
+	\textbf{\TenTruong{}}\\[-1.7ex] % Kéo dòng kẻ lên sát tên trường
+	\rule{3cm}{0.6pt} \\
+	\vspace{0.1cm} % Chỉnh khoảng cách từ dòng kẻ xuống chữ ĐỀ CHÍNH THỨC
+	\textbf{ĐỀ CHÍNH THỨC} \\
+	\textit{(Đề có \pageref{LastPage} trang)}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.55\textwidth}
+	\centering
+	\textbf{\KyThi{} NĂM HỌC \NamHoc{}} \\
+	\textbf{MÔN: \MonHoc{} - Lớp \Lop{}} \\
+	\textit{(Thời gian làm bài: \ThoiGian{} phút)} \\
+	\textbf{\textit{Học sinh làm bài trên giấy kiểm tra}}
+	\vspace{0.3cm}\\
+	\begin{flushright}
+		\fbox{\textbf{Mã đề: \MaDe{}}} % Khung mã đề
+	\end{flushright}
+\end{minipage}
+
+\vspace{0.2cm}
+\hrule
+\vspace{0.3cm}

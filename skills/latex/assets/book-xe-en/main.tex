@@ -1,0 +1,48 @@
+% !TEX program = xelatex
+% !TEX bibProgram = bibtex
+% Files: main.tex, setup.tex, refs.bib (REQUIRED), chapter1.tex, chapter2.tex, ...
+% STYLE: one paragraph = one line; new paragraph = two Enters (sparingly). $$ on its own lines; proof right after its statement; one blank line between blocks; numbered things use enumerate.
+\documentclass[12pt,a4paper,notitlepage,openany]{book}
+\input{setup}
+
+% --- Optional font (XeLaTeX): remove the % at the start of the lines below to use it ---
+%\usepackage{fontspec}
+%\setmainfont{Mali}
+%\usepackage{unicode-math}
+%\setmathfont{Euler Math}
+%\setmathfont[range={cal,bfcal}, Scale=MatchUppercase]{TeX Gyre Pagella Math}
+%\setmathfont[range=up/{latin,Latin}]{Euler Math}
+%\setoperatorfont\symup
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+  % Main title: main colour, bold
+  {\Huge \bfseries \color{customRed} \DocTitle \par}
+  {\large \color{customRed} \textit{\DocSubtitle}}
+
+  \vspace{3mm}
+  % Decorative rule: 60% tint
+  {\color{customRed!60}\rule{0.55\textwidth}{0.8pt}\par}
+  \vspace{3mm}
+  % Author, institution: mixed with black for a calmer tone
+  {\large \bfseries \color{customRed!75!black} \DocAuthor, \DocInstitution \par}
+  \vspace{1.5mm}
+  % Date: secondary colour
+  {\large \color{customGreen} \today \par}
+\end{center}
+\vspace{1.5cm}
+
+\tableofcontents
+
+% Create chapter1.tex, chapter2.tex, ... then remove the % at the start of the matching line
+\input{chapter1}
+%\input{chapter2}
+%\input{chapter3}
+
+% Bibliography (needs refs.bib in the same folder)
+\addcontentsline{toc}{chapter}{References}
+\nocite{*}
+\bibliography{refs}
+\end{document}

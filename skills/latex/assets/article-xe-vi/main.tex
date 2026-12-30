@@ -1,0 +1,52 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm,enumitem,etoolbox}
+\usepackage{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref} % last
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Định lý}
+\newtheorem{lemma}[theorem]{Bổ đề}
+\newtheorem{proposition}[theorem]{Mệnh đề}
+\newtheorem{corollary}[theorem]{Hệ quả}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Định nghĩa}
+\newtheorem{example}[theorem]{Ví dụ}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Nhận xét}
+\numberwithin{theorem}{section}
+\numberwithin{equation}{section}
+\crefname{theorem}{Định lý}{Định lý}\Crefname{theorem}{Định lý}{Định lý}
+\crefname{lemma}{Bổ đề}{Bổ đề}\Crefname{lemma}{Bổ đề}{Bổ đề}
+\crefname{proposition}{Mệnh đề}{Mệnh đề}\Crefname{proposition}{Mệnh đề}{Mệnh đề}
+\crefname{corollary}{Hệ quả}{Hệ quả}\Crefname{corollary}{Hệ quả}{Hệ quả}
+\crefname{definition}{Định nghĩa}{Định nghĩa}\Crefname{definition}{Định nghĩa}{Định nghĩa}
+\crefname{example}{Ví dụ}{Ví dụ}\Crefname{example}{Ví dụ}{Ví dụ}
+\crefname{remark}{Nhận xét}{Nhận xét}\Crefname{remark}{Nhận xét}{Nhận xét}
+\crefname{section}{Mục}{Mục}\Crefname{section}{Mục}{Mục}
+\crefname{subsection}{Mục}{Mục}\Crefname{subsection}{Mục}{Mục}
+\crefname{equation}{Công thức}{Công thức}\Crefname{equation}{Công thức}{Công thức}
+\crefname{figure}{Hình}{Hình}\Crefname{figure}{Hình}{Hình}
+\crefname{table}{Bảng}{Bảng}\Crefname{table}{Bảng}{Bảng}
+
+\setlist[enumerate,1]{label=(\alph*)}
+\setlist[enumerate,2]{label=(\roman*)}
+\newcommand{\romanlists}[1]{\AtBeginEnvironment{#1}{\setlist[enumerate,1]{label=(\roman*)}\setlist[enumerate,2]{label=(\alph*)}}}
+\forcsvlist{\romanlists}{theorem,lemma,proposition,corollary,definition,remark}
+
+% --- Custom names (add \newcommand lines here only) ---
+
+\title{Tiêu đề}
+\author{Tác giả}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+%\begin{thebibliography}{99}
+%  \bibitem{smith2020}
+%    J. Smith and A. Nguyen, \textquotedblleft An example article,\textquotedblright\ \emph{Journal of Examples}, vol.~1, no.~2, pp.~1--10, 2020.
+%\end{thebibliography}
+\end{document}
